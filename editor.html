@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Code Editor | Learn Web Dev</title>
+<meta name="description" content="Write, edit, and run HTML, CSS, and JavaScript in your browser and see the live result.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a>
+<nav aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="introduction.html">Introduction to Program Development</a></li>
+<li><a href="ipo.html">Input, Process, and Output</a></li>
+<li><a href="editor.html" aria-current="page">Code Editor</a></li>
+</ul></nav>
+</div></header>
+
+<main id="main">
+<section class="hero">
+<h1>Interactive HTML, CSS, and JavaScript Code Editor</h1>
+<p>Write real code and watch it run. Pick an example, change it however you like, and select Run to see the result in the live preview.</p>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+<h2 id="how-h">How to use the editor</h2>
+<ol class="steps-list">
+<li><strong>Choose an example</strong> from the buttons above the editor, or pick Blank page to start from scratch.</li>
+<li><strong>Select a tab</strong> (HTML, CSS, or JavaScript) to edit that part of the code. HTML is the page content, CSS is the styling, and JavaScript is the behavior.</li>
+<li><strong>Change the code.</strong> Read the &ldquo;Try this&rdquo; ideas under the example name for suggestions.</li>
+<li><strong>Select Run</strong> (or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>, or <kbd>Cmd</kbd> + <kbd>Enter</kbd> on a Mac). The preview updates with your code.</li>
+<li><strong>Check the console</strong> under the preview. It shows anything your JavaScript prints with <code>console.log()</code> and any errors, with a line number when available.</li>
+<li><strong>Select Reset</strong> to restore the original code of the current example. Your changes to that example are lost.</li>
+</ol>
+<p class="hint">Keyboard tip: pressing <kbd>Tab</kbd> inside the editor adds an indent. To move focus out of the editor, press <kbd>Esc</kbd> and then <kbd>Tab</kbd>. Your code runs only inside the preview frame and is never saved or sent anywhere.</p>
+</section>
+
+<section id="editor" aria-labelledby="editor-h">
+<h2 id="editor-h">The editor</h2>
+<div class="ex-picker" role="group" aria-label="Choose an example" id="picker"></div>
+<div class="ex-info" id="ex-info" aria-live="polite"></div>
+
+<div class="editor-wrap">
+<div class="panel">
+<div class="panel-head">
+<div class="tabs" role="tablist" aria-label="Code language">
+<button type="button" role="tab" id="tab-html" aria-controls="code-html" aria-selected="true">HTML</button>
+<button type="button" role="tab" id="tab-css" aria-controls="code-css" aria-selected="false" tabindex="-1">CSS</button>
+<button type="button" role="tab" id="tab-js" aria-controls="code-js" aria-selected="false" tabindex="-1">JavaScript</button>
+</div>
+<span class="hint">Editable</span>
+</div>
+<textarea class="code-area" id="code-html" role="tabpanel" aria-labelledby="tab-html" aria-label="HTML source code" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+<textarea class="code-area" id="code-css" role="tabpanel" aria-labelledby="tab-css" aria-label="CSS source code" spellcheck="false" autocomplete="off" autocapitalize="off" hidden></textarea>
+<textarea class="code-area" id="code-js" role="tabpanel" aria-labelledby="tab-js" aria-label="JavaScript source code" spellcheck="false" autocomplete="off" autocapitalize="off" hidden></textarea>
+<div class="actions">
+<button type="button" id="run-btn">Run</button>
+<button type="button" id="reset-btn">Reset example</button>
+<span class="hint" id="status" role="status"></span>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<strong>Live preview</strong>
+<div class="size-btns" role="group" aria-label="Preview width">
+<button type="button" data-w="100%" aria-pressed="true">Full</button>
+<button type="button" data-w="768px" aria-pressed="false">Tablet</button>
+<button type="button" data-w="375px" aria-pressed="false">Phone</button>
+</div>
+</div>
+<div class="preview-stage">
+<iframe id="preview" title="Live preview of your code" sandbox="allow-scripts allow-modals"></iframe>
+</div>
+<div class="console" id="console" aria-label="Console output" aria-live="polite"><div class="m">Console output appears here.</div></div>
+</div>
+</div>
+</section>
+
+<div class="pager"><a href="ipo.html">Previous: Input, Process, and Output</a><a href="index.html">Back to home</a></div>
+</main>
+
+<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+
+<!-- ===== Example 1: Personal introduction page ===== -->
+<script type="text/plain" id="ex-intro-meta">{"title":"1. Personal introduction page","desc":"Build a personal webpage with HTML.","try":"Replace the name and details with your own. Add another list item under My interests. Add a new heading and paragraph. Then try changing the colors in the CSS tab."}</script>
+<script type="text/plain" id="ex-intro-html"><header>
+  <div class="avatar" aria-hidden="true">A</div>
+  <h1>Hi, I'm Alex Rivera</h1>
+  <p class="tagline">Student, builder of small websites</p>
+</header>
+
+<main>
+  <h2>About me</h2>
+  <p>I am learning web development. I like turning ideas into pages that people can click, read, and enjoy.</p>
+
+  <h2>My interests</h2>
+  <ul>
+    <li>Drawing</li>
+    <li>Soccer</li>
+    <li>Learning to code</li>
+  </ul>
+
+  <h2>Contact</h2>
+  <p>Say hello: <a href="mailto:alex@example.com">alex@example.com</a></p>
+</main></script>
+<script type="text/plain" id="ex-intro-css">body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f4f7fb;
+  color: #1c2b3a;
+  line-height: 1.6;
+}
+header {
+  background: #1f5fbf;
+  color: white;
+  text-align: center;
+  padding: 28px 16px;
+}
+.avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #f2b705;
+  color: #12263a;
+  font-size: 36px;
+  font-weight: bold;
+  line-height: 72px;
+  margin: 0 auto 10px;
+}
+h1 { margin: 0; }
+.tagline { margin: 4px 0 0; opacity: 0.9; }
+main { max-width: 560px; margin: 0 auto; padding: 8px 20px 30px; }
+h2 { color: #1f5fbf; border-bottom: 2px solid #f2b705; padding-bottom: 4px; }
+a { color: #1f5fbf; }</script>
+<script type="text/plain" id="ex-intro-js">// This example needs no JavaScript yet.
+// Challenge: show today's date in the console.
+console.log("Page loaded on " + new Date().toDateString());</script>
+
+<!-- ===== Example 2: Responsive webpage ===== -->
+<script type="text/plain" id="ex-resp-meta">{"title":"2. Responsive webpage with CSS","desc":"Design a page that rearranges itself on different screen sizes. Use the Full, Tablet, and Phone buttons above the preview to test it.","try":"Change 700px in the @media rule to 900px. Change the grid to repeat(2, 1fr). Edit the colors in the :root block. Add another card in the HTML tab."}</script>
+<script type="text/plain" id="ex-resp-html"><header class="top">
+  <h1>Trail Club</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Hikes</a>
+    <a href="#">Join</a>
+  </nav>
+</header>
+
+<div class="layout">
+  <section class="cards">
+    <article class="card"><h2>Lake Loop</h2><p>An easy 3 mile walk with water views.</p></article>
+    <article class="card"><h2>Ridge Climb</h2><p>A steady uphill hike with a big view.</p></article>
+    <article class="card"><h2>Forest Path</h2><p>Shady trails that are great in summer.</p></article>
+    <article class="card"><h2>Sunrise Point</h2><p>A short walk that is worth the early start.</p></article>
+  </section>
+  <aside class="side">
+    <h2>Next meetup</h2>
+    <p>Saturday, 8:00 AM at the main gate.</p>
+  </aside>
+</div></script>
+<script type="text/plain" id="ex-resp-css">:root {
+  --main: #1f7a5a;
+  --light: #e6f4ee;
+}
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  color: #1c2b3a;
+}
+.top {
+  background: var(--main);
+  color: white;
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.top h1 { margin: 0; font-size: 1.4rem; }
+.top a { color: white; margin-left: 14px; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 20px;
+  padding: 20px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.card, .side {
+  background: var(--light);
+  border-radius: 8px;
+  padding: 14px;
+}
+.card h2, .side h2 { margin-top: 0; font-size: 1.1rem; color: var(--main); }
+
+/* Small screens: one column */
+@media (max-width: 700px) {
+  .layout { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+  .top { flex-direction: column; }
+}</script>
+<script type="text/plain" id="ex-resp-js">// No JavaScript is needed for a responsive layout.
+// CSS handles it with grid and @media rules.</script>
+
+<!-- ===== Example 3: Interactive calculator ===== -->
+<script type="text/plain" id="ex-calc-meta">{"title":"3. Interactive calculator with JavaScript","desc":"A working calculator. HTML builds the buttons, CSS styles them, and JavaScript does the math.","try":"Add a % button that divides the display by 100. Change the button colors in the CSS. Make the calculator log each result with console.log. Add a square button that multiplies the display by itself."}</script>
+<script type="text/plain" id="ex-calc-html"><div class="calc">
+  <div class="display" id="display" aria-live="polite">0</div>
+  <div class="keys">
+    <button data-action="clear" class="fn">C</button>
+    <button data-action="sign" class="fn">+/-</button>
+    <button data-action="op" data-op="/" class="op">/</button>
+    <button data-action="op" data-op="*" class="op">x</button>
+
+    <button data-action="num">7</button>
+    <button data-action="num">8</button>
+    <button data-action="num">9</button>
+    <button data-action="op" data-op="-" class="op">-</button>
+
+    <button data-action="num">4</button>
+    <button data-action="num">5</button>
+    <button data-action="num">6</button>
+    <button data-action="op" data-op="+" class="op">+</button>
+
+    <button data-action="num">1</button>
+    <button data-action="num">2</button>
+    <button data-action="num">3</button>
+    <button data-action="equals" class="eq" style="grid-row: span 2">=</button>
+
+    <button data-action="num" style="grid-column: span 2">0</button>
+    <button data-action="dot">.</button>
+  </div>
+</div></script>
+<script type="text/plain" id="ex-calc-css">body {
+  font-family: Arial, sans-serif;
+  background: #e9eef5;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  margin: 0;
+}
+.calc {
+  width: 270px;
+  background: #12263a;
+  border-radius: 14px;
+  padding: 14px;
+}
+.display {
+  background: #0b1722;
+  color: #fff;
+  font-size: 2rem;
+  text-align: right;
+  padding: 14px 10px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+button {
+  font-size: 1.2rem;
+  padding: 14px 0;
+  border: 0;
+  border-radius: 8px;
+  background: #2d4760;
+  color: #fff;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.2); }
+.fn { background: #5b7088; }
+.op { background: #f2b705; color: #12263a; }
+.eq { background: #1f5fbf; }</script>
+<script type="text/plain" id="ex-calc-js">// Calculator state
+let current = "0";      // the number being typed
+let stored = null;      // the first number
+let operator = null;    // the chosen operation
+let startNew = false;   // next digit starts a new number
+
+const display = document.getElementById("display");
+
+function update() {
+  display.textContent = current;
+}
+
+function calculate(a, op, b) {
+  if (op === "+") return a + b;
+  if (op === "-") return a - b;
+  if (op === "*") return a * b;
+  if (op === "/") return b === 0 ? "Error" : a / b;
+  return b;
+}
+
+document.querySelector(".keys").addEventListener("click", function (event) {
+  const btn = event.target.closest("button");
+  if (!btn) return;
+  const action = btn.dataset.action;
+
+  if (action === "num") {
+    current = (current === "0" || startNew) ? btn.textContent : current + btn.textContent;
+    startNew = false;
+  } else if (action === "dot") {
+    if (startNew) { current = "0"; startNew = false; }
+    if (!current.includes(".")) current += ".";
+  } else if (action === "clear") {
+    current = "0"; stored = null; operator = null; startNew = false;
+  } else if (action === "sign") {
+    if (current !== "0" && current !== "Error") {
+      current = current.startsWith("-") ? current.slice(1) : "-" + current;
+    }
+  } else if (action === "op") {
+    if (current === "Error") return;
+    if (operator && !startNew) {
+      const r = calculate(Number(stored), operator, Number(current));
+      current = String(r);
+      console.log("Result: " + current);
+    }
+    stored = current;
+    operator = btn.dataset.op;
+    startNew = true;
+  } else if (action === "equals") {
+    if (operator === null || current === "Error") return;
+    const second = Number(current);
+    const r = calculate(Number(stored), operator, second);
+    current = typeof r === "number" ? String(Math.round(r * 1e10) / 1e10) : r;
+    console.log(stored + " " + operator + " " + second + " = " + current);
+    stored = null; operator = null; startNew = true;
+  }
+  update();
+});
+
+update();</script>
+
+<!-- ===== Example 4: Blank page ===== -->
+<script type="text/plain" id="ex-blank-meta">{"title":"4. Blank page","desc":"A short starter with one heading, one style rule, and one script. Build your own page from here.","try":"Add a button in the HTML. Style it in the CSS tab. Make it change the heading text in the JavaScript tab."}</script>
+<script type="text/plain" id="ex-blank-html"><h1 id="title">Hello, world!</h1>
+<p>Start building here.</p></script>
+<script type="text/plain" id="ex-blank-css">body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+h1 { color: #1f5fbf; }</script>
+<script type="text/plain" id="ex-blank-js">console.log("Your code is running.");</script>
+
+<script>
+(function () {
+  var KEYS = ["intro", "resp", "calc", "blank"];
+  var LANGS = ["html", "css", "js"];
+  var originals = {}, edits = {}, meta = {}, current = null;
+
+  function read(id) { var el = document.getElementById(id); return el ? el.textContent.replace(/^\n/, "") : ""; }
+  KEYS.forEach(function (k) {
+    meta[k] = JSON.parse(read("ex-" + k + "-meta"));
+    originals[k] = { html: read("ex-" + k + "-html"), css: read("ex-" + k + "-css"), js: read("ex-" + k + "-js") };
+    edits[k] = { html: originals[k].html, css: originals[k].css, js: originals[k].js };
+  });
+
+  var areas = { html: document.getElementById("code-html"), css: document.getElementById("code-css"), js: document.getElementById("code-js") };
+  var tabs = { html: document.getElementById("tab-html"), css: document.getElementById("tab-css"), js: document.getElementById("tab-js") };
+  var preview = document.getElementById("preview");
+  var consoleEl = document.getElementById("console");
+  var statusEl = document.getElementById("status");
+  var picker = document.getElementById("picker");
+  var info = document.getElementById("ex-info");
+
+  // ----- Example picker -----
+  KEYS.forEach(function (k) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = meta[k].title; b.dataset.key = k; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function () { load(k); });
+    picker.appendChild(b);
+  });
+
+  function saveCurrent() {
+    if (!current) return;
+    LANGS.forEach(function (l) { edits[current][l] = areas[l].value; });
+  }
+  function load(k) {
+    saveCurrent();
+    current = k;
+    LANGS.forEach(function (l) { areas[l].value = edits[k][l]; });
+    Array.prototype.forEach.call(picker.children, function (b) { b.setAttribute("aria-pressed", String(b.dataset.key === k)); });
+    info.textContent = "";
+    var p1 = document.createElement("p"), s = document.createElement("strong");
+    s.textContent = meta[k].title; p1.appendChild(s); p1.appendChild(document.createTextNode(": " + meta[k].desc));
+    var p2 = document.createElement("p"), s2 = document.createElement("strong");
+    s2.textContent = "Try this: "; p2.appendChild(s2); p2.appendChild(document.createTextNode(meta[k].try));
+    info.appendChild(p1); info.appendChild(p2);
+    run();
+  }
+
+  // ----- Tabs -----
+  function selectTab(lang, focus) {
+    LANGS.forEach(function (l) {
+      var on = l === lang;
+      areas[l].hidden = !on;
+      tabs[l].setAttribute("aria-selected", String(on));
+      tabs[l].tabIndex = on ? 0 : -1;
+    });
+    if (focus) tabs[lang].focus();
+  }
+  LANGS.forEach(function (l, i) {
+    tabs[l].addEventListener("click", function () { selectTab(l); });
+    tabs[l].addEventListener("keydown", function (e) {
+      var n = null;
+      if (e.key === "ArrowRight") n = LANGS[(i + 1) % 3];
+      if (e.key === "ArrowLeft") n = LANGS[(i + 2) % 3];
+      if (n) { e.preventDefault(); selectTab(n, true); }
+    });
+  });
+
+  // ----- Tab key inserts indent; Esc then Tab leaves the editor; Ctrl/Cmd+Enter runs -----
+  var escaped = false;
+  LANGS.forEach(function (l) {
+    areas[l].addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); return; }
+      if (e.key === "Escape") { escaped = true; return; }
+      if (e.key === "Tab" && !escaped && !e.shiftKey) {
+        e.preventDefault();
+        var a = areas[l], s = a.selectionStart, en = a.selectionEnd;
+        a.value = a.value.slice(0, s) + "  " + a.value.slice(en);
+        a.selectionStart = a.selectionEnd = s + 2;
+        return;
+      }
+      if (e.key !== "Shift") escaped = false;
+    });
+    areas[l].addEventListener("blur", function () { escaped = false; });
+  });
+
+  // ----- Console -----
+  function logLine(text, cls) {
+    if (consoleEl.firstChild && consoleEl.firstChild.className === "m" && consoleEl.childNodes.length === 1) consoleEl.textContent = "";
+    var d = document.createElement("div");
+    if (cls) d.className = cls;
+    d.textContent = text;
+    consoleEl.appendChild(d);
+    consoleEl.scrollTop = consoleEl.scrollHeight;
+  }
+  window.addEventListener("message", function (e) {
+    if (e.source !== preview.contentWindow) return;
+    var d = e.data;
+    if (!d || d.src !== "lwd-editor") return;
+    logLine((d.level === "error" ? "Error: " : "") + d.text, d.level === "error" ? "e" : "");
+  });
+
+  // ----- Run -----
+  var bridge = '<script>(function(){function send(l,t){parent.postMessage({src:"lwd-editor",level:l,text:t},"*");}' +
+    'function fmt(a){return Array.prototype.map.call(a,function(x){if(typeof x==="object"&&x!==null){try{return JSON.stringify(x);}catch(e){return String(x);}}return String(x);}).join(" ");}' +
+    '["log","info","warn"].forEach(function(m){var o=console[m];console[m]=function(){send("log",fmt(arguments));o.apply(console,arguments);};});' +
+    'console.error=function(){send("error",fmt(arguments));};' +
+    'window.addEventListener("error",function(e){send("error",e.message+(e.lineno?" (line "+e.lineno+")":""));});' +
+    'window.addEventListener("unhandledrejection",function(e){send("error",String(e.reason));});' +
+    '})();<\/script>';
+
+  function build() {
+    var js = areas.js.value.replace(/<\/script/gi, "<\\/script");
+    return "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">" +
+      "<style>" + areas.css.value.replace(/<\/style/gi, "<\\/style") + "</style>" + bridge + "</head><body>" +
+      areas.html.value + "\n<script>" + js + "<\/script></body></html>";
+  }
+  function run() {
+    consoleEl.textContent = "";
+    var m = document.createElement("div"); m.className = "m"; m.textContent = "Console output appears here."; consoleEl.appendChild(m);
+    preview.srcdoc = build();
+    statusEl.textContent = "Ran at " + new Date().toLocaleTimeString();
+  }
+  document.getElementById("run-btn").addEventListener("click", run);
+
+  // ----- Reset -----
+  document.getElementById("reset-btn").addEventListener("click", function () {
+    LANGS.forEach(function (l) { areas[l].value = originals[current][l]; edits[current][l] = originals[current][l]; });
+    run();
+    statusEl.textContent = "Example reset to the original code.";
+  });
+
+  // ----- Preview width -----
+  var sizeBtns = document.querySelectorAll(".size-btns button");
+  Array.prototype.forEach.call(sizeBtns, function (b) {
+    b.addEventListener("click", function () {
+      preview.style.width = b.dataset.w;
+      Array.prototype.forEach.call(sizeBtns, function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+    });
+  });
+
+  load("intro");
+})();
+</script>
+</body>
+</html>
