@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction to Program Development | Learn Web Dev</title>
+<meta name="description" content="Learn what program development is, what HTML, CSS, and JavaScript do, and the seven stages of the program development life cycle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a>
+<nav aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="introduction.html" aria-current="page">Introduction to Program Development</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<section class="hero">
+<h1>Introduction to Program Development</h1>
+<p>Before writing any code, it helps to know what a program is and how programs get built. This lesson covers the key ideas of web development and the seven stages every project goes through.</p>
+<ul class="toc" aria-label="On this page">
+<li><a href="#concepts">Key concepts</a></li>
+<li><a href="#lifecycle">Life cycle diagram</a></li>
+<li><a href="#stages">The seven stages</a></li>
+<li><a href="#summary">Summary</a></li>
+</ul>
+</section>
+
+<section id="concepts" aria-labelledby="concepts-h">
+<h2 id="concepts-h">Key concepts</h2>
+<div class="grid">
+<article class="card" id="concept-1"><h3>What is program development?</h3><p>Program development is the process of planning, building, testing, and maintaining software to solve a problem. It turns an idea such as &ldquo;students need a way to practice quizzes online&rdquo; into a working product by following a series of organized steps instead of guessing.</p></article>
+<article class="card" id="concept-2"><h3>What is a computer program?</h3><p>A computer program is a set of instructions that tells a computer what to do. The computer follows the instructions exactly, in order. Programs can be as small as a calculator or as large as a social media app.</p></article>
+<article class="card" id="concept-3"><h3>What is a programming language?</h3><p>A programming language is a formal way of writing instructions so a computer can understand them. It has its own vocabulary (keywords) and rules (syntax), just like a human language has words and grammar. Examples include JavaScript, Python, Java, and C++.</p></article>
+<article class="card" id="concept-4"><h3>What is web development?</h3><p>Web development is the work of building websites and web applications that run in a browser. It includes designing how pages look, making them respond to users, and storing and managing data behind the scenes.</p></article>
+<article class="card" id="concept-5"><h3>What are HTML, CSS, and JavaScript?</h3><p>These are the three core technologies of the web. Each one has a different job:</p><ul>
+<li><strong>HTML (HyperText Markup Language)</strong> gives a page its structure and content: headings, paragraphs, images, links, and forms. Think of it as the skeleton.</li>
+<li><strong>CSS (Cascading Style Sheets)</strong> controls how the page looks: colors, fonts, spacing, and layout. Think of it as the clothing and decoration.</li>
+<li><strong>JavaScript</strong> makes the page interactive: responding to clicks, checking forms, and updating content without reloading. Think of it as the muscles and movement.</li>
+</ul>
+<pre><code>&lt;h1 id="title"&gt;Hello, web!&lt;/h1&gt;          &lt;!-- HTML: structure --&gt;
+&lt;style&gt;h1 { color: royalblue; }&lt;/style&gt;     &lt;!-- CSS: style --&gt;
+&lt;script&gt;
+  document.getElementById("title").onclick =
+    () =&gt; alert("You clicked me!");           // JavaScript: behavior
+&lt;/script&gt;</code></pre></article>
+<article class="card" id="concept-6"><h3>What is the difference between front-end and back-end development?</h3><p>Front-end development covers everything a visitor sees and interacts with in the browser. Back-end development covers the work that happens on a server, such as saving data, checking passwords, and sending information to the front end.</p><div class="table-wrap"><table>
+<thead><tr><th scope="col"></th><th scope="col">Front-end</th><th scope="col">Back-end</th></tr></thead>
+<tbody>
+<tr><th scope="row">Where it runs</th><td>In the user&rsquo;s browser</td><td>On a server</td></tr>
+<tr><th scope="row">What it handles</th><td>Layout, design, buttons, animations, forms</td><td>Databases, logins, business rules, security</td></tr>
+<tr><th scope="row">Common tools</th><td>HTML, CSS, JavaScript</td><td>Node.js, Python, Java, PHP, SQL</td></tr>
+<tr><th scope="row">Example</th><td>A login form the user fills in</td><td>Checking that the password is correct</td></tr>
+</tbody></table></div></article>
+<article class="card" id="concept-7"><h3>Why is web development important?</h3><p>Almost everything we do online runs on the web: school, shopping, banking, news, and entertainment. Web developers make these tools possible, and web skills are in demand across nearly every industry. The web also runs on any device with a browser, so one site can reach a very large audience.</p></article>
+</div>
+</section>
+
+<section id="lifecycle" aria-labelledby="lifecycle-h">
+<h2 id="lifecycle-h">The program development life cycle</h2>
+<p>Program development follows seven stages. The diagram shows how they connect. Select any stage to jump to its explanation.</p>
+<figure class="diagram">
+<svg viewBox="0 0 700 600" role="img" aria-labelledby="dtitle ddesc">
+<title id="dtitle">Program development life cycle</title>
+<desc id="ddesc">A circular diagram of seven stages in order: problem identification, problem analysis, algorithm design, flowchart development, coding and implementation, testing and debugging, and documentation and maintenance. An arrow leads from the last stage back to the first.</desc>
+<circle cx="350" cy="300" r="220" class="ring"/>
+<polygon points="-9,-7 9,0 -9,7" class="arrow" transform="translate(445.5,101.8) rotate(25.7)"/>
+<polygon points="-9,-7 9,0 -9,7" class="arrow" transform="translate(564.5,251.0) rotate(77.1)"/>
+<polygon points="-9,-7 9,0 -9,7" class="arrow" transform="translate(522.0,437.2) rotate(128.6)"/>
+<polygon points="-9,-7 9,0 -9,7" class="arrow" transform="translate(350.0,520.0) rotate(180.0)"/>
+<polygon points="-9,-7 9,0 -9,7" class="arrow" transform="translate(178.0,437.2) rotate(231.4)"/>
+<polygon points="-9,-7 9,0 -9,7" class="arrow" transform="translate(135.5,251.0) rotate(282.9)"/>
+<polygon points="-9,-7 9,0 -9,7" class="arrow" transform="translate(254.5,101.8) rotate(334.3)"/>
+<a href="#stage-1" aria-label="Stage 1: Problem identification"><g class="node"><rect x="272.0" y="52.0" width="156" height="56" rx="10"/><circle cx="290.0" cy="80.0" r="11" class="badge"/><text x="290.0" y="84.0" class="num" text-anchor="middle">1</text><text x="358.0" y="77.0" text-anchor="middle" class="lbl">Problem</text><text x="358.0" y="93.0" text-anchor="middle" class="lbl">identification</text></g></a>
+<a href="#stage-2" aria-label="Stage 2: Problem analysis"><g class="node"><rect x="444.0" y="134.8" width="156" height="56" rx="10"/><circle cx="462.0" cy="162.8" r="11" class="badge"/><text x="462.0" y="166.8" class="num" text-anchor="middle">2</text><text x="530.0" y="159.8" text-anchor="middle" class="lbl">Problem</text><text x="530.0" y="175.8" text-anchor="middle" class="lbl">analysis</text></g></a>
+<a href="#stage-3" aria-label="Stage 3: Algorithm design"><g class="node"><rect x="486.5" y="321.0" width="156" height="56" rx="10"/><circle cx="504.5" cy="349.0" r="11" class="badge"/><text x="504.5" y="353.0" class="num" text-anchor="middle">3</text><text x="572.5" y="346.0" text-anchor="middle" class="lbl">Algorithm</text><text x="572.5" y="362.0" text-anchor="middle" class="lbl">design</text></g></a>
+<a href="#stage-4" aria-label="Stage 4: Flowchart development"><g class="node"><rect x="367.5" y="470.2" width="156" height="56" rx="10"/><circle cx="385.5" cy="498.2" r="11" class="badge"/><text x="385.5" y="502.2" class="num" text-anchor="middle">4</text><text x="453.5" y="495.2" text-anchor="middle" class="lbl">Flowchart</text><text x="453.5" y="511.2" text-anchor="middle" class="lbl">development</text></g></a>
+<a href="#stage-5" aria-label="Stage 5: Coding and implementation"><g class="node"><rect x="176.5" y="470.2" width="156" height="56" rx="10"/><circle cx="194.5" cy="498.2" r="11" class="badge"/><text x="194.5" y="502.2" class="num" text-anchor="middle">5</text><text x="262.5" y="495.2" text-anchor="middle" class="lbl">Coding and</text><text x="262.5" y="511.2" text-anchor="middle" class="lbl">implementation</text></g></a>
+<a href="#stage-6" aria-label="Stage 6: Testing and debugging"><g class="node"><rect x="57.5" y="321.0" width="156" height="56" rx="10"/><circle cx="75.5" cy="349.0" r="11" class="badge"/><text x="75.5" y="353.0" class="num" text-anchor="middle">6</text><text x="143.5" y="346.0" text-anchor="middle" class="lbl">Testing and</text><text x="143.5" y="362.0" text-anchor="middle" class="lbl">debugging</text></g></a>
+<a href="#stage-7" aria-label="Stage 7: Documentation and maintenance"><g class="node"><rect x="100.0" y="134.8" width="156" height="56" rx="10"/><circle cx="118.0" cy="162.8" r="11" class="badge"/><text x="118.0" y="166.8" class="num" text-anchor="middle">7</text><text x="186.0" y="159.8" text-anchor="middle" class="lbl">Documentation</text><text x="186.0" y="175.8" text-anchor="middle" class="lbl">and maintenance</text></g></a>
+<text x="350" y="286" text-anchor="middle" class="ctr">Program</text><text x="350" y="308" text-anchor="middle" class="ctr">development</text><text x="350" y="330" text-anchor="middle" class="ctr">life cycle</text><text x="350" y="356" text-anchor="middle" class="sub">Maintenance feeds new problems</text><text x="350" y="372" text-anchor="middle" class="sub">back into stage 1</text>
+</svg>
+<figcaption>Figure 1. The seven stages form a cycle, because maintenance often leads to new problems to solve.</figcaption>
+</figure>
+</section>
+
+<section id="stages" aria-labelledby="stages-h">
+<h2 id="stages-h">The seven stages in detail</h2>
+<p>Each stage below uses one running example: a small online quiz for practicing HTML.</p>
+<ol class="stages">
+<li class="stage" id="stage-1"><div class="n" aria-hidden="true">1</div><div><h3>Stage 1: Problem identification</h3><p>Decide exactly what problem you are trying to solve and why it needs solving.</p><ul><li>Talk to the people who will use the program.</li><li>Write the problem as one clear sentence.</li><li>State the goal and what success looks like.</li></ul><p class="example"><strong>Example:</strong> Students have no easy way to practice HTML questions online. The goal is a short quiz page that gives instant feedback.</p></div></li>
+<li class="stage" id="stage-2"><div class="n" aria-hidden="true">2</div><div><h3>Stage 2: Problem analysis</h3><p>Break the problem into parts and work out what the program needs.</p><ul><li>List the inputs (what the user provides).</li><li>List the processing (what the program must do).</li><li>List the outputs (what the user should see).</li><li>Note constraints such as device, time, and skills.</li></ul><p class="example"><strong>Example:</strong> Input: the student&rsquo;s chosen answer. Processing: compare it with the correct answer and count points. Output: a message and a score.</p></div></li>
+<li class="stage" id="stage-3"><div class="n" aria-hidden="true">3</div><div><h3>Stage 3: Algorithm design</h3><p>Write the step-by-step solution in plain language or pseudocode before writing real code. An algorithm is a finite list of clear steps that solves the problem.</p><ul><li>Keep each step simple and unambiguous.</li><li>Make sure the steps end.</li><li>Check the steps by hand with sample data.</li></ul><p class="example"><strong>Example:</strong> 1. Show question. 2. Read answer. 3. If answer is correct, add 1 to score. 4. Show feedback. 5. Repeat until no questions remain. 6. Show final score.</p></div></li>
+<li class="stage" id="stage-4"><div class="n" aria-hidden="true">4</div><div><h3>Stage 4: Flowchart development</h3><p>Turn the algorithm into a diagram so the logic is easy to see and check. Flowcharts use standard shapes connected by arrows.</p><ul><li>Draw the flow from top to bottom or left to right.</li><li>Label every decision branch (such as Yes and No).</li><li>Review the chart for missing paths or endless loops.</li></ul><div class="table-wrap"><table>
+<thead><tr><th scope="col">Shape</th><th scope="col">Name</th><th scope="col">Meaning</th></tr></thead>
+<tbody>
+<tr><td>Oval</td><td>Terminator</td><td>Start or end of the flow</td></tr>
+<tr><td>Parallelogram</td><td>Input/Output</td><td>Reading data or showing results</td></tr>
+<tr><td>Rectangle</td><td>Process</td><td>An action or calculation</td></tr>
+<tr><td>Diamond</td><td>Decision</td><td>A yes/no question that splits the path</td></tr>
+<tr><td>Arrow</td><td>Flow line</td><td>The direction of the steps</td></tr>
+</tbody></table></div><p></p><p class="example"><strong>Example:</strong> A diamond asks &ldquo;Is the answer correct?&rdquo; One arrow leads to &ldquo;Add 1 to score&rdquo; and the other skips it. Both arrows rejoin at &ldquo;Show feedback&rdquo;.</p></div></li>
+<li class="stage" id="stage-5"><div class="n" aria-hidden="true">5</div><div><h3>Stage 5: Coding and implementation</h3><p>Translate the algorithm and flowchart into a programming language. For a website, this means writing HTML for structure, CSS for style, and JavaScript for behavior.</p><ul><li>Write small pieces and run them often.</li><li>Use clear names for variables and functions.</li><li>Add comments to explain tricky parts.</li></ul><p class="example"><strong>Example:</strong> Write a quiz form in HTML, style it with CSS, and use JavaScript to compare the chosen answer with the correct one.</p></div></li>
+<li class="stage" id="stage-6"><div class="n" aria-hidden="true">6</div><div><h3>Stage 6: Testing and debugging</h3><p>Run the program with many kinds of input to find errors, then fix them. Testing finds problems; debugging finds the cause and repairs it.</p><ul><li>Test normal input, empty input, and unexpected input.</li><li>Try the site in different browsers and screen sizes.</li><li>Use the browser developer tools console to read error messages.</li><li>Re-test after every fix.</li></ul><p class="example"><strong>Example:</strong> The score shows NaN when no answer is chosen. The fix is to check that an answer exists before scoring.</p></div></li>
+<li class="stage" id="stage-7"><div class="n" aria-hidden="true">7</div><div><h3>Stage 7: Documentation and maintenance</h3><p>Document how the program works and keep it working over time. Documentation helps other people (and your future self) understand the code. Maintenance means fixing new bugs, updating content, and adding features.</p><ul><li>Write a README that explains what the project does and how to run it.</li><li>Keep comments up to date.</li><li>Collect user feedback and plan updates.</li></ul><p class="example"><strong>Example:</strong> Add a README for the quiz, then add new questions each month. New ideas from users begin the cycle again at stage 1.</p></div></li>
+</ol>
+</section>
+
+<section id="summary" aria-labelledby="summary-h">
+<h2 id="summary-h">Summary</h2>
+<ul>
+<li>A program is a set of instructions, and a programming language is how you write them.</li>
+<li>HTML builds the structure, CSS styles it, and JavaScript adds behavior.</li>
+<li>Front-end code runs in the browser; back-end code runs on a server.</li>
+<li>Good programs follow seven stages: identify, analyze, design the algorithm, draw the flowchart, code, test and debug, then document and maintain.</li>
+<li>The process is a cycle, so improvement never really stops.</li>
+</ul>
+<div class="pager"><a href="index.html">Back to home</a></div>
+</section>
+</main>
+<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+</body>
+</html>
