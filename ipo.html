@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Input, Process, and Output (IPO) | Learn Web Dev</title>
+<meta name="description" content="Learn the Input, Process, Output model with a JavaScript greeting program and interactive calculator, grade, and shopping examples.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a>
+<nav aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="introduction.html">Introduction to Program Development</a></li>
+<li><a href="ipo.html" aria-current="page">Input, Process, and Output</a></li>
+</ul></nav>
+</div></header>
+
+<main id="main">
+<section class="hero">
+<h1>Input, Process, and Output (IPO)</h1>
+<p>Every program, from a tiny greeting to a banking app, works in three steps: it takes in data, does something with it, and shows a result. This lesson uses one short JavaScript program to explain each step, then lets you try it yourself.</p>
+<ul class="toc" aria-label="On this page">
+<li><a href="#program">The example program</a></li>
+<li><a href="#diagram">IPO diagram</a></li>
+<li><a href="#stages">The three stages</a></li>
+<li><a href="#try">Try it</a></li>
+<li><a href="#real">Real-world examples</a></li>
+<li><a href="#summary">Summary</a></li>
+</ul>
+</section>
+
+<section id="program" aria-labelledby="program-h">
+<h2 id="program-h">The example program</h2>
+<p>This is the program we will use throughout the lesson. It asks for a name and then greets the person.</p>
+<pre><code>let name = prompt("Enter your name:");
+alert("Hello, " + name);</code></pre>
+<p>Line 1 asks a question and saves the answer. Line 2 shows a message. Between them, the program joins the greeting and the name together.</p>
+</section>
+
+<section id="diagram" aria-labelledby="diagram-h">
+<h2 id="diagram-h">Input &rarr; Process &rarr; Output</h2>
+<p>The diagram shows how data moves through the program. The notes under each title show what happens in our greeting example.</p>
+<figure class="diagram flow">
+<svg viewBox="0 0 820 220" role="img" aria-labelledby="ft fd">
+<title id="ft">Input, Process, Output diagram</title>
+<desc id="fd">Three boxes joined by arrows. Input: the user enters a name. Process: the program joins Hello with the name. Output: the program displays Hello followed by the name.</desc>
+<g class="flow-box" id="box-in"><rect x="10" y="40" width="220" height="140" rx="12"/><text x="120" y="80" text-anchor="middle" class="flow-title">Input</text><text x="120" y="112" text-anchor="middle" class="flow-note">User types a name</text><text x="120" y="136" text-anchor="middle" class="flow-note">prompt() saves it</text><text x="120" y="160" text-anchor="middle" class="flow-note">in the variable name</text></g>
+<line x1="232" y1="110" x2="296" y2="110" class="flow-arrow"/><polygon points="298,110 284,102 284,118" class="flow-head"/>
+<g class="flow-box" id="box-proc"><rect x="300" y="40" width="220" height="140" rx="12"/><text x="410" y="80" text-anchor="middle" class="flow-title">Process</text><text x="410" y="112" text-anchor="middle" class="flow-note">Program joins</text><text x="410" y="136" text-anchor="middle" class="flow-note">"Hello, " + name</text><text x="410" y="160" text-anchor="middle" class="flow-note">into one message</text></g>
+<line x1="522" y1="110" x2="586" y2="110" class="flow-arrow"/><polygon points="588,110 574,102 574,118" class="flow-head"/>
+<g class="flow-box" id="box-out"><rect x="590" y="40" width="220" height="140" rx="12"/><text x="700" y="80" text-anchor="middle" class="flow-title">Output</text><text x="700" y="112" text-anchor="middle" class="flow-note">alert() displays</text><text x="700" y="136" text-anchor="middle" class="flow-note">the personalized</text><text x="700" y="160" text-anchor="middle" class="flow-note">greeting</text></g>
+</svg>
+<figcaption>Figure 1. Data flows from input, through processing, to output. The boxes highlight when you run the demo below.</figcaption>
+</figure>
+</section>
+
+<section id="stages" aria-labelledby="stages-h">
+<h2 id="stages-h">The three stages explained</h2>
+<div class="ipo3">
+<article class="card i"><h3>1. Input</h3>
+<p>Input is the information entered by a user or received by a program. It can come from a keyboard, a form, a file, a sensor, or another program.</p>
+<pre><code>let name = prompt("Enter your name:");</code></pre>
+<p>The program asks the user to enter their name and stores the information in a variable called <code>name</code>.</p></article>
+<article class="card p"><h3>2. Process</h3>
+<p>Processing refers to the operations a program performs using the available data. This can be math, comparing values, making decisions, or combining text.</p>
+<pre><code>"Hello, " + name</code></pre>
+<p>The program combines the user&rsquo;s name with a greeting message. If the name is <code>Sam</code>, the result is <code>Hello, Sam</code>.</p></article>
+<article class="card o"><h3>3. Output</h3>
+<p>Output is the information displayed or returned by a program. It can appear on screen, be printed, or be saved or sent elsewhere.</p>
+<pre><code>alert("Hello, " + name);</code></pre>
+<p>The program displays a personalized greeting.</p></article>
+</div>
+</section>
+
+<section id="try" aria-labelledby="try-h">
+<h2 id="try-h">Try it: the greeting program</h2>
+<p>Enter a name and select <strong>Run program</strong>. The page shows each stage and the final output. The second button runs the real <code>prompt()</code> and <code>alert()</code> code from the example.</p>
+<div class="demo">
+<label for="g-name">Input: your name</label>
+<input id="g-name" type="text" autocomplete="off" placeholder="For example: Maria">
+<div>
+<button type="button" id="g-run">Run program</button>
+<button type="button" id="g-real" class="alt">Run with real prompt and alert</button>
+</div>
+<div class="result" id="g-result" aria-live="polite"><p>Results appear here after you run the program.</p></div>
+</div>
+</section>
+
+<section id="real" aria-labelledby="real-h">
+<h2 id="real-h">More real-world IPO examples</h2>
+<p>The same three steps appear in all kinds of programs. Each example below has its own code, an IPO breakdown, and a live demo.</p>
+
+<article class="example-block" id="calc">
+<h3>Example 1: Calculator</h3>
+<div class="ipo3">
+<div class="card i"><h3>Input</h3><p>Two numbers and an operation chosen by the user.</p></div>
+<div class="card p"><h3>Process</h3><p>Apply the chosen operation (add, subtract, multiply, or divide) to the numbers.</p></div>
+<div class="card o"><h3>Output</h3><p>The calculated answer.</p></div>
+</div>
+<pre><code>let a = Number(prompt("First number:"));
+let b = Number(prompt("Second number:"));
+let op = prompt("Operation (+, -, *, /):");
+let result;
+if (op === "+") result = a + b;
+else if (op === "-") result = a - b;
+else if (op === "*") result = a * b;
+else if (op === "/") result = a / b;
+alert("Answer: " + result);</code></pre>
+<div class="demo">
+<div class="row">
+<div><label for="c-a">First number</label><input id="c-a" type="number" step="any" value="12"></div>
+<div><label for="c-op">Operation</label><select id="c-op"><option value="+">+ (add)</option><option value="-">- (subtract)</option><option value="*">* (multiply)</option><option value="/">/ (divide)</option></select></div>
+<div><label for="c-b">Second number</label><input id="c-b" type="number" step="any" value="4"></div>
+</div>
+<button type="button" id="c-run">Calculate</button>
+<div class="result" id="c-result" aria-live="polite"><p>Results appear here after you calculate.</p></div>
+</div>
+</article>
+
+<article class="example-block" id="grade">
+<h3>Example 2: Student grade calculator</h3>
+<div class="ipo3">
+<div class="card i"><h3>Input</h3><p>A student&rsquo;s three test scores from 0 to 100.</p></div>
+<div class="card p"><h3>Process</h3><p>Add the scores, divide by 3 to get the average, then compare the average with the grade scale.</p></div>
+<div class="card o"><h3>Output</h3><p>The average and the letter grade.</p></div>
+</div>
+<pre><code>let s1 = Number(prompt("Score 1:"));
+let s2 = Number(prompt("Score 2:"));
+let s3 = Number(prompt("Score 3:"));
+let average = (s1 + s2 + s3) / 3;
+let letter;
+if (average &gt;= 90) letter = "A";
+else if (average &gt;= 80) letter = "B";
+else if (average &gt;= 70) letter = "C";
+else if (average &gt;= 60) letter = "D";
+else letter = "F";
+alert("Average: " + average.toFixed(1) + " Grade: " + letter);</code></pre>
+<p>Grade scale: A is 90 or above, B is 80 to 89, C is 70 to 79, D is 60 to 69, and F is below 60.</p>
+<div class="demo">
+<div class="row">
+<div><label for="s-1">Score 1</label><input id="s-1" type="number" min="0" max="100" step="any" value="88"></div>
+<div><label for="s-2">Score 2</label><input id="s-2" type="number" min="0" max="100" step="any" value="92"></div>
+<div><label for="s-3">Score 3</label><input id="s-3" type="number" min="0" max="100" step="any" value="79"></div>
+</div>
+<button type="button" id="s-run">Calculate grade</button>
+<div class="result" id="s-result" aria-live="polite"><p>Results appear here after you calculate.</p></div>
+</div>
+</article>
+
+<article class="example-block" id="shop">
+<h3>Example 3: Shopping total calculator</h3>
+<div class="ipo3">
+<div class="card i"><h3>Input</h3><p>An item price, a quantity, and a sales tax rate.</p></div>
+<div class="card p"><h3>Process</h3><p>Multiply price by quantity for the subtotal, calculate the tax, then add the tax to the subtotal.</p></div>
+<div class="card o"><h3>Output</h3><p>The subtotal, the tax, and the final total.</p></div>
+</div>
+<pre><code>let price = Number(prompt("Price of one item:"));
+let quantity = Number(prompt("Quantity:"));
+let taxRate = Number(prompt("Tax rate (%):"));
+let subtotal = price * quantity;
+let tax = subtotal * taxRate / 100;
+let total = subtotal + tax;
+alert("Total: $" + total.toFixed(2));</code></pre>
+<div class="demo">
+<div class="row">
+<div><label for="p-price">Price of one item ($)</label><input id="p-price" type="number" min="0" step="0.01" value="19.99"></div>
+<div><label for="p-qty">Quantity</label><input id="p-qty" type="number" min="0" step="1" value="3"></div>
+<div><label for="p-tax">Tax rate (%)</label><input id="p-tax" type="number" min="0" step="0.01" value="6.63"></div>
+</div>
+<button type="button" id="p-run">Calculate total</button>
+<div class="result" id="p-result" aria-live="polite"><p>Results appear here after you calculate.</p></div>
+</div>
+</article>
+</section>
+
+<section id="summary" aria-labelledby="summary-h">
+<h2 id="summary-h">Summary</h2>
+<ul>
+<li><strong>Input</strong> is data coming into the program, such as <code>prompt()</code> or a form field.</li>
+<li><strong>Process</strong> is what the program does with that data: calculating, comparing, or combining.</li>
+<li><strong>Output</strong> is the result the program shows or returns, such as <code>alert()</code> or text on the page.</li>
+<li>Planning a program as Input, Process, Output makes it easier to design, code, and test.</li>
+</ul>
+<div class="pager"><a href="introduction.html">Previous: Introduction to Program Development</a><a href="index.html">Back to home</a></div>
+</section>
+</main>
+
+<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+
+<script>
+// Helpers: build result rows using textContent so typed input is never run as HTML.
+function show(container, rows) {
+  container.textContent = "";
+  rows.forEach(function (r) {
+    var d = document.createElement("div");
+    d.className = "step " + r.type;
+    var b = document.createElement("b");
+    b.textContent = r.label;
+    d.appendChild(b);
+    var t = document.createElement("span");
+    t.textContent = r.text;
+    d.appendChild(t);
+    container.appendChild(d);
+  });
+}
+function showError(container, msg) {
+  container.textContent = "";
+  var p = document.createElement("p");
+  p.className = "err";
+  p.textContent = msg;
+  container.appendChild(p);
+}
+function money(n) { return "$" + n.toFixed(2); }
+
+// Greeting program
+var gName = document.getElementById("g-name");
+var gResult = document.getElementById("g-result");
+var boxes = { "in": document.getElementById("box-in"), proc: document.getElementById("box-proc"), out: document.getElementById("box-out") };
+var timers = [];
+function setActive(key) {
+  Object.keys(boxes).forEach(function (k) { boxes[k].classList.toggle("active", k === key); });
+}
+function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+
+function runGreeting() {
+  var name = gName.value;
+  if (name.trim() === "") { showError(gResult, "Enter a name first, then run the program."); gName.focus(); return; }
+  clearTimers();
+  var message = "Hello, " + name;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rows = [
+    { type: "in", label: "Input", text: 'let name = prompt("Enter your name:");  // name is now "' + name + '"' },
+    { type: "proc", label: "Process", text: '"Hello, " + name  becomes  "' + message + '"' }
+  ];
+  function finish() {
+    show(gResult, rows);
+    var dlg = document.createElement("div");
+    dlg.className = "step out";
+    var b = document.createElement("b");
+    b.textContent = "Output: alert(\"Hello, \" + name);";
+    dlg.appendChild(b);
+    var box = document.createElement("div");
+    box.className = "dialog";
+    var p = document.createElement("p");
+    p.textContent = message;
+    var ok = document.createElement("span");
+    ok.textContent = "OK";
+    box.appendChild(p); box.appendChild(ok);
+    dlg.appendChild(box);
+    gResult.appendChild(dlg);
+  }
+  if (reduce) { setActive("out"); finish(); return; }
+  setActive("in"); show(gResult, rows.slice(0, 1));
+  timers.push(setTimeout(function () { setActive("proc"); show(gResult, rows); }, 700));
+  timers.push(setTimeout(function () { setActive("out"); finish(); }, 1400));
+}
+document.getElementById("g-run").addEventListener("click", runGreeting);
+gName.addEventListener("keydown", function (e) { if (e.key === "Enter") runGreeting(); });
+document.getElementById("g-real").addEventListener("click", function () {
+  let name = prompt("Enter your name:");
+  alert("Hello, " + name);
+});
+
+// Calculator
+document.getElementById("c-run").addEventListener("click", function () {
+  var out = document.getElementById("c-result");
+  var aRaw = document.getElementById("c-a").value, bRaw = document.getElementById("c-b").value;
+  var op = document.getElementById("c-op").value;
+  if (aRaw === "" || bRaw === "") { showError(out, "Enter both numbers."); return; }
+  var a = Number(aRaw), b = Number(bRaw), result;
+  if (op === "/" && b === 0) { showError(out, "You cannot divide by zero. Change the second number."); return; }
+  if (op === "+") result = a + b; else if (op === "-") result = a - b; else if (op === "*") result = a * b; else result = a / b;
+  result = Math.round(result * 1e10) / 1e10;
+  show(out, [
+    { type: "in", label: "Input", text: "First number " + a + ", operation " + op + ", second number " + b },
+    { type: "proc", label: "Process", text: a + " " + op + " " + b + " = " + result },
+    { type: "out", label: "Output", text: "Answer: " + result }
+  ]);
+});
+
+// Grade calculator
+document.getElementById("s-run").addEventListener("click", function () {
+  var out = document.getElementById("s-result");
+  var raw = ["s-1", "s-2", "s-3"].map(function (id) { return document.getElementById(id).value; });
+  if (raw.some(function (v) { return v === ""; })) { showError(out, "Enter all three scores."); return; }
+  var s = raw.map(Number);
+  if (s.some(function (v) { return v < 0 || v > 100; })) { showError(out, "Scores must be between 0 and 100."); return; }
+  var avg = (s[0] + s[1] + s[2]) / 3, letter;
+  if (avg >= 90) letter = "A"; else if (avg >= 80) letter = "B"; else if (avg >= 70) letter = "C"; else if (avg >= 60) letter = "D"; else letter = "F";
+  show(out, [
+    { type: "in", label: "Input", text: "Scores: " + s.join(", ") },
+    { type: "proc", label: "Process", text: "(" + s.join(" + ") + ") / 3 = " + avg.toFixed(1) + ", which matches grade " + letter },
+    { type: "out", label: "Output", text: "Average: " + avg.toFixed(1) + "   Grade: " + letter }
+  ]);
+});
+
+// Shopping total
+document.getElementById("p-run").addEventListener("click", function () {
+  var out = document.getElementById("p-result");
+  var raw = ["p-price", "p-qty", "p-tax"].map(function (id) { return document.getElementById(id).value; });
+  if (raw.some(function (v) { return v === ""; })) { showError(out, "Enter the price, quantity, and tax rate."); return; }
+  var price = Number(raw[0]), qty = Number(raw[1]), rate = Number(raw[2]);
+  if (price < 0 || qty < 0 || rate < 0) { showError(out, "Values cannot be negative."); return; }
+  var subtotal = price * qty, tax = subtotal * rate / 100, total = subtotal + tax;
+  show(out, [
+    { type: "in", label: "Input", text: "Price " + money(price) + ", quantity " + qty + ", tax rate " + rate + "%" },
+    { type: "proc", label: "Process", text: "Subtotal " + money(price) + " x " + qty + " = " + money(subtotal) + ";  tax " + money(subtotal) + " x " + rate + "% = " + money(tax) + ";  total = " + money(total) },
+    { type: "out", label: "Output", text: "Subtotal: " + money(subtotal) + "   Tax: " + money(tax) + "   Total: " + money(total) }
+  ]);
+});
+</script>
+</body>
+</html>

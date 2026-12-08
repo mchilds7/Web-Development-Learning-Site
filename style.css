@@ -64,3 +64,35 @@ pre{background:var(--code-bg);color:var(--code-fg);padding:1rem;border-radius:8p
 footer{border-top:1px solid var(--line);background:var(--card);color:var(--ink-soft);text-align:center;padding:1.5rem 1rem;font-size:.95rem}
 @media (max-width:560px){.stage{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Component 2: IPO page */
+.flow svg{max-width:820px}
+.flow-box rect{fill:var(--paper);stroke:var(--blue);stroke-width:2}
+.flow-box.active rect{fill:var(--sun-soft);stroke:var(--sun);stroke-width:3}
+.flow-title{fill:var(--ink);font:800 22px "Bricolage Grotesque","IBM Plex Sans",sans-serif}
+.flow-note{fill:var(--ink-soft);font:14px "IBM Plex Sans",sans-serif}
+.flow-arrow{stroke:var(--blue);stroke-width:3;fill:none}
+.flow-head{fill:var(--blue)}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1.4rem;margin:1.5rem 0}
+.demo label{display:block;font-weight:600;margin:.8rem 0 .3rem}
+.demo input,.demo select{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:6px;padding:.5rem .7rem;width:100%;max-width:22rem}
+.demo input:focus,.demo select:focus{border-color:var(--blue);outline:none}
+.row{display:flex;flex-wrap:wrap;gap:0 1rem}
+.row>div{flex:1 1 9rem}
+.demo button{font:inherit;font-weight:600;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:.65rem 1.2rem;margin:1rem .6rem 0 0;cursor:pointer}
+.demo button:hover{background:var(--blue-dark)}
+.demo button.alt{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.result{margin-top:1.2rem;display:grid;gap:.6rem}
+.result .step{border-left:5px solid var(--line);padding:.5rem .9rem;background:var(--paper);border-radius:0 6px 6px 0}
+.result .step b{display:block;font-size:.9rem;color:var(--ink-soft)}
+.result .step.in{border-left-color:#2f9e63}
+.result .step.proc{border-left-color:var(--sun)}
+.result .step.out{border-left-color:var(--blue)}
+.dialog{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.18);max-width:22rem;padding:1rem 1.2rem}
+.dialog p{margin:0 0 .6rem;font-weight:600}
+.dialog span{display:inline-block;background:var(--blue);color:#fff;border-radius:6px;padding:.2rem 1rem;font-size:.9rem}
+.err{color:#c0392b;font-weight:600}
+.ipo3{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ipo3 .card{border-top:5px solid var(--line)}
+.ipo3 .i{border-top-color:#2f9e63}.ipo3 .p{border-top-color:var(--sun)}.ipo3 .o{border-top-color:var(--blue)}
+.example-block{margin:2rem 0;padding-top:1rem}
