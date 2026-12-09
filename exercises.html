@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming Exercises | Learn Web Dev</title>
+<meta name="description" content="Practice HTML, CSS, and JavaScript with five interactive programming exercises that check your code.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a>
+<nav aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="introduction.html">Introduction to Program Development</a></li>
+<li><a href="ipo.html">Input, Process, and Output</a></li>
+<li><a href="editor.html">Code Editor</a></li>
+<li><a href="html-fundamentals.html">HTML</a></li>
+<li><a href="css-fundamentals.html">CSS</a></li>
+<li><a href="js-fundamentals.html">JavaScript</a></li>
+<li><a href="exercises.html" aria-current="page">Exercises</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<section class="hero">
+<h1>Interactive Programming Exercises</h1>
+<p>Practice what you learned by solving five real coding problems. Each exercise gives you a problem, starter code, sample input, and expected output. Write your solution, run it, and check it with automatic tests.</p>
+<div class="callout"><p><strong>How each exercise works:</strong></p>
+<ol class="steps-list">
+<li>Read <strong>the problem</strong> and the <strong>requirements</strong>, and compare the <strong>sample input</strong> with the <strong>expected output</strong>.</li>
+<li>Edit the code in the dark box. Follow the <code>TODO</code> comments.</li>
+<li>Select <strong>Run</strong> (or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>) to see your program's output.</li>
+<li>Select <strong>Check my solution</strong> to run automatic tests. Each test says what passed or what to fix.</li>
+<li>Stuck? Open the <strong>Hint</strong>. Still stuck? Select <strong>Show solution</strong>, then <strong>Back to my code</strong> to return to your work. <strong>Reset</strong> restores the starter code.</li>
+</ol></div>
+<ul class="toc" aria-label="Exercises"><li><a href="#ex1">Exercise 1: Personal Introduction Webpage</a></li><li><a href="#ex2">Exercise 2: CSS Design and Styling</a></li><li><a href="#ex3">Exercise 3: Simple Calculator</a></li><li><a href="#ex4">Exercise 4: Student Grade Calculator</a></li><li><a href="#ex5">Exercise 5: Interactive To-Do List</a></li></ul>
+</section>
+<section class="exercise" id="ex1" data-title="Personal Introduction Webpage" data-height="380">
+<span class="badge-num">Exercise 1</span>
+<h2>Personal Introduction Webpage</h2>
+<div class="problem">
+<h4>The problem</h4>
+<p>Create a webpage that introduces yourself using HTML headings, paragraphs, an image, and a link. Follow the TODO comments in the starter code.</p>
+<h4>Requirements</h4>
+<ul><li>An <code>&lt;h1&gt;</code> with your name.</li><li>An <code>&lt;h2&gt;</code> heading.</li><li>At least two <code>&lt;p&gt;</code> paragraphs about you.</li><li>An <code>&lt;img&gt;</code> with a <code>src</code> and meaningful <code>alt</code> text.</li><li>An <code>&lt;a&gt;</code> link whose <code>href</code> starts with <code>https://</code>.</li></ul>
+</div>
+<div class="io">
+<div><h4>Sample input</h4><pre>Your own name, interests, and a favorite website.</pre></div>
+<div><h4>Expected output</h4><pre>A page with:
+  Your Name (main heading)
+  About Me (subheading)
+  Two paragraphs about you
+  A picture of mountains
+  A clickable link</pre></div>
+</div>
+<details class="hint-box"><summary>Hint</summary><p>Each element is written with an opening tag, content, and a closing tag, for example <code>&lt;h2&gt;About Me&lt;/h2&gt;</code>. Images are written as <code>&lt;img src="..." alt="..."&gt;</code>.</p></details>
+<div class="exercise-work"></div>
+<textarea data-role="starter" hidden>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;About Me&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; line-height: 1.6; padding: 0 12px; }
+    img { max-width: 100%; border-radius: 8px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- TODO 1: Replace "Your Name" with your own name --&gt;
+  &lt;h1&gt;Your Name&lt;/h1&gt;
+
+  &lt;!-- TODO 2: Add an h2 heading that says "About Me" --&gt;
+
+  &lt;!-- TODO 3: Add two paragraphs (&lt;p&gt;) about yourself --&gt;
+
+  &lt;!-- TODO 4: Add an image: src="media/sample.svg" and meaningful alt text --&gt;
+
+  &lt;!-- TODO 5: Add a link (&lt;a&gt;) to a website you like, starting with https:// --&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<textarea data-role="solution" hidden>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;About Me&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; line-height: 1.6; padding: 0 12px; }
+    img { max-width: 100%; border-radius: 8px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Alex Rivera&lt;/h1&gt;
+
+  &lt;h2&gt;About Me&lt;/h2&gt;
+  &lt;p&gt;I am a student who loves building small websites and learning how the web works.&lt;/p&gt;
+  &lt;p&gt;In my free time I enjoy hiking, drawing, and playing soccer with friends.&lt;/p&gt;
+
+  &lt;img src="media/sample.svg" alt="Green mountains under a blue sky, like the trails I hike"&gt;
+
+  &lt;p&gt;My favorite place to learn: &lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener"&gt;MDN Web Docs&lt;/a&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<textarea data-role="tests" hidden>test("The h1 heading shows a name (not 'Your Name')", function(){ var t=need("h1").textContent.trim(); assert(t.length&gt;0 &amp;&amp; !/^your name$/i.test(t),"Replace the placeholder in the h1 with your own name."); });
+test("There is an h2 heading", function(){ assert($$("h2").length&gt;=1,"Add an h2 heading such as About Me."); });
+test("There are at least two paragraphs with text", function(){ var p=$$("p").filter(function(x){return x.textContent.trim().length&gt;10}); assert(p.length&gt;=2,"Found "+p.length+" paragraph(s) with text. Add at least 2."); });
+test("There is an image with a src", function(){ var i=$("img"); assert(i &amp;&amp; i.getAttribute("src"),"Add an img element with a src attribute."); });
+test("The image has alt text", function(){ var i=need("img"); assert((i.getAttribute("alt")||"").trim().length&gt;2,"Add descriptive alt text to the image."); });
+test("There is a link that starts with http", function(){ var a=$('a[href^="http"]'); assert(a &amp;&amp; a.textContent.trim().length&gt;0,"Add an a element with an href starting with https:// and some link text."); });</textarea>
+</section>
+<section class="exercise" id="ex2" data-title="CSS Design and Styling" data-height="460">
+<span class="badge-num">Exercise 2</span>
+<h2>CSS Design and Styling</h2>
+<div class="problem">
+<h4>The problem</h4>
+<p>The page structure is already written. Complete the CSS rules so the bakery page looks designed: apply colors, fonts, backgrounds, borders, margins, and padding.</p>
+<h4>Requirements</h4>
+<ul><li><code>body</code>: a <code>font-family</code> and a <code>background-color</code>.</li><li><code>.hero</code>: a background color, readable text color, and padding of at least 20px.</li><li><code>h1</code>: a color and font size.</li><li><code>.card</code>: a border, margin, padding, and rounded corners.</li><li><code>.cta</code>: a button background color and text color.</li></ul>
+</div>
+<div class="io">
+<div><h4>Sample input</h4><pre>No input. You write the CSS.</pre></div>
+<div><h4>Expected output</h4><pre>A cream page with a brown banner at the top,
+three bordered cards with rounded corners and spacing,
+and a colored Order now button.</pre></div>
+</div>
+<details class="hint-box"><summary>Hint</summary><p>Write rules like <code>border: 2px solid #8b4a2b;</code> and <code>border-radius: 10px;</code>. Use light text on a dark background (or dark text on a light one) so words are easy to read.</p></details>
+<div class="exercise-work"></div>
+<textarea data-role="starter" hidden>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Styled Page&lt;/title&gt;
+  &lt;style&gt;
+    /* TODO 1: body - set a font-family and a background-color */
+    body {
+
+    }
+
+    /* TODO 2: .hero - set a background-color, a light text color, and padding (at least 20px) */
+    .hero {
+
+    }
+
+    /* TODO 3: h1 - set a color and a font-size */
+    h1 {
+
+    }
+
+    /* TODO 4: .card - add a border, margin, padding, and border-radius */
+    .card {
+
+    }
+
+    /* TODO 5: .cta - give the button a background-color and a text color */
+    .cta {
+
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="hero"&gt;
+    &lt;h1&gt;Maple Street Bakery&lt;/h1&gt;
+    &lt;p&gt;Fresh bread, baked every morning.&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;div class="card"&gt;&lt;h2&gt;Sourdough&lt;/h2&gt;&lt;p&gt;Crusty outside, soft inside.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="card"&gt;&lt;h2&gt;Croissant&lt;/h2&gt;&lt;p&gt;Buttery and flaky.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="card"&gt;&lt;h2&gt;Cinnamon roll&lt;/h2&gt;&lt;p&gt;Warm with sweet icing.&lt;/p&gt;&lt;/div&gt;
+    &lt;button class="cta"&gt;Order now&lt;/button&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<textarea data-role="solution" hidden>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Styled Page&lt;/title&gt;
+  &lt;style&gt;
+    /* TODO 1: body - set a font-family and a background-color */
+    body {
+      font-family: Georgia, serif;
+      background-color: #fff8ee;
+      color: #3a2a1a;
+      margin: 0;
+    }
+
+    /* TODO 2: .hero - set a background-color, a light text color, and padding (at least 20px) */
+    .hero {
+      background-color: #8b4a2b;
+      color: #fff8ee;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    /* TODO 3: h1 - set a color and a font-size */
+    h1 {
+      color: #ffd98a;
+      font-size: 40px;
+      margin: 0 0 6px;
+    }
+
+    /* TODO 4: .card - add a border, margin, padding, and border-radius */
+    .card {
+      border: 2px solid #8b4a2b;
+      border-radius: 10px;
+      margin: 14px 20px;
+      padding: 12px 16px;
+      background-color: #ffffff;
+      box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    /* TODO 5: .cta - give the button a background-color and a text color */
+    .cta {
+      background-color: #8b4a2b;
+      color: #ffffff;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 22px;
+      margin: 0 20px 20px;
+      font-size: 16px;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;header class="hero"&gt;
+    &lt;h1&gt;Maple Street Bakery&lt;/h1&gt;
+    &lt;p&gt;Fresh bread, baked every morning.&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;main&gt;
+    &lt;div class="card"&gt;&lt;h2&gt;Sourdough&lt;/h2&gt;&lt;p&gt;Crusty outside, soft inside.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="card"&gt;&lt;h2&gt;Croissant&lt;/h2&gt;&lt;p&gt;Buttery and flaky.&lt;/p&gt;&lt;/div&gt;
+    &lt;div class="card"&gt;&lt;h2&gt;Cinnamon roll&lt;/h2&gt;&lt;p&gt;Warm with sweet icing.&lt;/p&gt;&lt;/div&gt;
+    &lt;button class="cta"&gt;Order now&lt;/button&gt;
+  &lt;/main&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<textarea data-role="tests" hidden>test("body has a custom font-family", function(){ assert(!/times/i.test(cs("body","fontFamily")),"body still uses the default font. Set font-family on body."); });
+test("body has a background color", function(){ var c=cs("body","backgroundColor"); assert(rgb(c).a&gt;0 &amp;&amp; c.replace(/\s/g,"")!=="rgb(255,255,255)","Set background-color on body to a color other than white."); });
+test(".hero has a background color", function(){ assert(rgb(cs(".hero","backgroundColor")).a&gt;0,"Set background-color on .hero."); });
+test(".hero text is readable against its background", function(){ var d=Math.abs(lum(cs(".hero","color"))-lum(cs(".hero","backgroundColor"))); assert(d&gt;100,"The .hero text color and background are too similar. Use a light color on a dark background (or the reverse)."); });
+test(".hero has padding of at least 20px", function(){ assert(parseFloat(cs(".hero","paddingTop"))&gt;=20,"Set padding of at least 20px on .hero."); });
+test(".card has a visible border", function(){ assert(parseFloat(cs(".card","borderTopWidth"))&gt;0 &amp;&amp; cs(".card","borderTopStyle")!=="none","Add a border such as 2px solid #8b4a2b to .card."); });
+test(".card has margin and padding", function(){ assert(parseFloat(cs(".card","marginBottom"))&gt;0,"Add a margin to .card."); assert(parseFloat(cs(".card","paddingTop"))&gt;0,"Add padding to .card."); });
+test(".card has rounded corners", function(){ assert(parseFloat(cs(".card","borderTopLeftRadius"))&gt;0,"Add border-radius to .card."); });
+test("The button has a custom background color", function(){ var c=cs(".cta","backgroundColor"); assert(c.replace(/\s/g,"")!=="rgb(239,239,239)" &amp;&amp; rgb(c).a&gt;0,"Set background-color on .cta."); });</textarea>
+</section>
+<section class="exercise" id="ex3" data-title="Simple Calculator" data-height="300">
+<span class="badge-num">Exercise 3</span>
+<h2>Simple Calculator</h2>
+<div class="problem">
+<h4>The problem</h4>
+<p>Make the calculator work. When the user selects Calculate, read the two numbers and show their sum, difference, product, and quotient. Handle division by zero.</p>
+<h4>Requirements</h4>
+<ul><li>Read the inputs <code>#num1</code> and <code>#num2</code> and convert them to numbers.</li><li>Show results in <code>#sum</code>, <code>#difference</code>, <code>#product</code>, and <code>#quotient</code>.</li><li>If the second number is 0, show <em>Cannot divide by zero</em> in <code>#quotient</code>.</li><li>Decimals and negative numbers must work.</li></ul>
+</div>
+<div class="io">
+<div><h4>Sample input</h4><pre>First number: 12
+Second number: 4</pre></div>
+<div><h4>Expected output</h4><pre>Sum: 12 + 4 = 16
+Difference: 12 - 4 = 8
+Product: 12 x 4 = 48
+Quotient: 12 / 4 = 3
+
+Second number 0 gives:
+Quotient: Cannot divide by zero</pre></div>
+</div>
+<details class="hint-box"><summary>Hint</summary><p>Input values are text. <code>Number("12")</code> turns text into a number. Without it, <code>"12" + "4"</code> would join the text as <code>"124"</code>.</p></details>
+<div class="exercise-work"></div>
+<textarea data-role="starter" hidden>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Simple Calculator&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 20px auto; padding: 0 12px; }
+    input { width: 100px; padding: 6px; font-size: 16px; }
+    button { padding: 8px 18px; font-size: 16px; margin-top: 10px; }
+    li { margin: 4px 0; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Simple Calculator&lt;/h1&gt;
+  &lt;label&gt;First number: &lt;input id="num1" type="number" value="12"&gt;&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+  &lt;label&gt;Second number: &lt;input id="num2" type="number" value="4"&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;button id="calculate"&gt;Calculate&lt;/button&gt;
+
+  &lt;ul&gt;
+    &lt;li&gt;Sum: &lt;span id="sum"&gt;-&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;Difference: &lt;span id="difference"&gt;-&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;Product: &lt;span id="product"&gt;-&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;Quotient: &lt;span id="quotient"&gt;-&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;script&gt;
+    document.getElementById("calculate").addEventListener("click", function () {
+      // TODO 1: Read both inputs and convert them with Number(...)
+
+      // TODO 2: Calculate the sum, difference, product, and quotient
+
+      // TODO 3: Show each result in its span with textContent
+
+      // TODO 4: If the second number is 0, show "Cannot divide by zero" in #quotient
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<textarea data-role="solution" hidden>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Simple Calculator&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; max-width: 420px; margin: 20px auto; padding: 0 12px; }
+    input { width: 100px; padding: 6px; font-size: 16px; }
+    button { padding: 8px 18px; font-size: 16px; margin-top: 10px; }
+    li { margin: 4px 0; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Simple Calculator&lt;/h1&gt;
+  &lt;label&gt;First number: &lt;input id="num1" type="number" value="12"&gt;&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+  &lt;label&gt;Second number: &lt;input id="num2" type="number" value="4"&gt;&lt;/label&gt;&lt;br&gt;
+  &lt;button id="calculate"&gt;Calculate&lt;/button&gt;
+
+  &lt;ul&gt;
+    &lt;li&gt;Sum: &lt;span id="sum"&gt;-&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;Difference: &lt;span id="difference"&gt;-&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;Product: &lt;span id="product"&gt;-&lt;/span&gt;&lt;/li&gt;
+    &lt;li&gt;Quotient: &lt;span id="quotient"&gt;-&lt;/span&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+
+  &lt;script&gt;
+    document.getElementById("calculate").addEventListener("click", function () {
+      var a = Number(document.getElementById("num1").value);
+      var b = Number(document.getElementById("num2").value);
+
+      document.getElementById("sum").textContent = a + b;
+      document.getElementById("difference").textContent = a - b;
+      document.getElementById("product").textContent = a * b;
+
+      if (b === 0) {
+        document.getElementById("quotient").textContent = "Cannot divide by zero";
+      } else {
+        document.getElementById("quotient").textContent = a / b;
+      }
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<textarea data-role="tests" hidden>function calc(a,b){ setVal(need("#num1"),a); setVal(need("#num2"),b); need("#calculate").click(); }
+function check(sel,exp){ var el=need(sel); assert(num(el)===exp,"Expected "+exp+" in "+sel+" but found \""+el.textContent.trim()+"\""); }
+test("12 and 4: sum is 16", function(){ calc(12,4); check("#sum",16); });
+test("12 and 4: difference is 8", function(){ calc(12,4); check("#difference",8); });
+test("12 and 4: product is 48", function(){ calc(12,4); check("#product",48); });
+test("12 and 4: quotient is 3", function(){ calc(12,4); check("#quotient",3); });
+test("7 and 2: quotient is 3.5 (decimals work)", function(){ calc(7,2); check("#quotient",3.5); });
+test("-3 and 6: sum is 3 and difference is -9", function(){ calc(-3,6); check("#sum",3); check("#difference",-9); });
+test("5 and 0: quotient shows a divide-by-zero message", function(){ calc(5,0); assert(/zero/i.test(need("#quotient").textContent),"When the second number is 0, #quotient should say Cannot divide by zero."); });</textarea>
+</section>
+<section class="exercise" id="ex4" data-title="Student Grade Calculator" data-height="420">
+<span class="badge-num">Exercise 4</span>
+<h2>Student Grade Calculator</h2>
+<div class="problem">
+<h4>The problem</h4>
+<p>Complete the <code>getGrade</code> function so the page shows the correct letter grade for a score. The grading criteria are in the table on the page.</p>
+<h4>Requirements</h4>
+<ul><li>90 to 100 is A, 80 to 89 is B, 70 to 79 is C, 60 to 69 is D, and 0 to 59 is F.</li><li>Scores below 0, above 100, or empty must show <em>Invalid score</em>.</li><li>Show the result in <code>#grade</code> after the user selects <em>Get grade</em>.</li><li>Use <code>if</code>, <code>else if</code>, and <code>else</code>.</li></ul>
+</div>
+<div class="io">
+<div><h4>Sample input</h4><pre>Score: 85
+Score: 59
+Score: 105</pre></div>
+<div><h4>Expected output</h4><pre>Score 85  gives  B
+Score 59  gives  F
+Score 105 gives  Invalid score</pre></div>
+</div>
+<details class="hint-box"><summary>Hint</summary><p>Check the highest grade first. When the code reaches <code>else if (score &gt;= 80)</code>, you already know the score is below 90. For the empty box: <code>Number("")</code> is 0, so check for empty text first.</p></details>
+<div class="exercise-work"></div>
+<textarea data-role="starter" hidden>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Grade Calculator&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; max-width: 460px; margin: 20px auto; padding: 0 12px; }
+    input { width: 90px; padding: 6px; font-size: 16px; }
+    button { padding: 8px 18px; font-size: 16px; }
+    #grade { font-size: 22px; font-weight: bold; margin-top: 14px; }
+    table { border-collapse: collapse; margin-top: 10px; }
+    td, th { border: 1px solid #999; padding: 4px 12px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Student Grade Calculator&lt;/h1&gt;
+  &lt;label&gt;Score (0 to 100): &lt;input id="score" type="number" value="85"&gt;&lt;/label&gt;
+  &lt;button id="check"&gt;Get grade&lt;/button&gt;
+  &lt;p id="grade"&gt;&lt;/p&gt;
+
+  &lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;Score&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;90 to 100&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;80 to 89&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;70 to 79&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;60 to 69&lt;/td&gt;&lt;td&gt;D&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;0 to 59&lt;/td&gt;&lt;td&gt;F&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+
+  &lt;script&gt;
+    function getGrade(score) {
+      // TODO 1: If the score is not a number, below 0, or above 100, return "Invalid score"
+      // TODO 2: Use if / else if / else to return "A", "B", "C", "D", or "F"
+      return "";
+    }
+
+    document.getElementById("check").addEventListener("click", function () {
+      var text = document.getElementById("score").value;
+      // TODO 3: An empty box must count as invalid. Then show the result in #grade
+      var score = Number(text);
+      document.getElementById("grade").textContent = getGrade(score);
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<textarea data-role="solution" hidden>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Grade Calculator&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; max-width: 460px; margin: 20px auto; padding: 0 12px; }
+    input { width: 90px; padding: 6px; font-size: 16px; }
+    button { padding: 8px 18px; font-size: 16px; }
+    #grade { font-size: 22px; font-weight: bold; margin-top: 14px; }
+    table { border-collapse: collapse; margin-top: 10px; }
+    td, th { border: 1px solid #999; padding: 4px 12px; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Student Grade Calculator&lt;/h1&gt;
+  &lt;label&gt;Score (0 to 100): &lt;input id="score" type="number" value="85"&gt;&lt;/label&gt;
+  &lt;button id="check"&gt;Get grade&lt;/button&gt;
+  &lt;p id="grade"&gt;&lt;/p&gt;
+
+  &lt;table&gt;
+    &lt;tr&gt;&lt;th&gt;Score&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;90 to 100&lt;/td&gt;&lt;td&gt;A&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;80 to 89&lt;/td&gt;&lt;td&gt;B&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;70 to 79&lt;/td&gt;&lt;td&gt;C&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;60 to 69&lt;/td&gt;&lt;td&gt;D&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;0 to 59&lt;/td&gt;&lt;td&gt;F&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+
+  &lt;script&gt;
+    function getGrade(score) {
+      if (isNaN(score) || score &lt; 0 || score &gt; 100) {
+        return "Invalid score";
+      }
+      if (score &gt;= 90) {
+        return "A";
+      } else if (score &gt;= 80) {
+        return "B";
+      } else if (score &gt;= 70) {
+        return "C";
+      } else if (score &gt;= 60) {
+        return "D";
+      } else {
+        return "F";
+      }
+    }
+
+    document.getElementById("check").addEventListener("click", function () {
+      var text = document.getElementById("score").value;
+      var score = text.trim() === "" ? NaN : Number(text);
+      document.getElementById("grade").textContent = "Grade: " + getGrade(score);
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<textarea data-role="tests" hidden>function g(v){ setVal(need("#score"),v); need("#check").click(); return need("#grade").textContent.trim(); }
+function expectLetter(v,L){ var t=g(v); assert(new RegExp("\\b"+L+"\\b").test(t) &amp;&amp; !/invalid/i.test(t),"Score "+v+" should give "+L+" but #grade shows \""+t+"\""); }
+test("90, 95, and 100 give A", function(){ [90,95,100].forEach(function(v){expectLetter(v,"A");}); });
+test("80 and 89 give B", function(){ [80,89].forEach(function(v){expectLetter(v,"B");}); });
+test("70 and 79 give C", function(){ [70,79].forEach(function(v){expectLetter(v,"C");}); });
+test("60 and 69 give D", function(){ [60,69].forEach(function(v){expectLetter(v,"D");}); });
+test("0 and 59 give F", function(){ [0,59].forEach(function(v){expectLetter(v,"F");}); });
+test("105 and -5 are invalid", function(){ [105,-5].forEach(function(v){ var t=g(v); assert(/invalid/i.test(t),"Score "+v+" should be invalid but #grade shows \""+t+"\""); }); });
+test("An empty box is invalid", function(){ var t=g(""); assert(/invalid/i.test(t),"An empty score should be invalid but #grade shows \""+t+"\""); });</textarea>
+</section>
+<section class="exercise" id="ex5" data-title="Interactive To-Do List" data-height="380">
+<span class="badge-num">Exercise 5</span>
+<h2>Interactive To-Do List</h2>
+<div class="problem">
+<h4>The problem</h4>
+<p>Build a to-do list. Users can add tasks, see them in a list, mark them completed, and delete them. Complete the <code>addTask</code> function.</p>
+<h4>Requirements</h4>
+<ul><li>Type a task in <code>#task-input</code> and select <code>#add-btn</code> (or press Enter) to add it to <code>#task-list</code>.</li><li>Empty tasks are not added, and the input is cleared after adding.</li><li>Each task <code>li</code> has a <code>button.done-btn</code> that toggles the class <code>completed</code>.</li><li>Each task has a <code>button.delete-btn</code> that removes it.</li></ul>
+</div>
+<div class="io">
+<div><h4>Sample input</h4><pre>Type: Buy milk, select Add
+Type: Walk dog, select Add
+Select Done on Buy milk
+Select Delete on Walk dog</pre></div>
+<div><h4>Expected output</h4><pre>List after those steps:
+  Buy milk  (crossed out)  [Done] [Delete]</pre></div>
+</div>
+<details class="hint-box"><summary>Hint</summary><p>Create elements with <code>document.createElement("li")</code>, fill them with <code>textContent</code>, and add them with <code>appendChild</code>. <code>li.classList.toggle("completed")</code> adds or removes a class. <code>li.remove()</code> deletes an element.</p></details>
+<div class="exercise-work"></div>
+<textarea data-role="starter" hidden>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;To-Do List&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; max-width: 460px; margin: 20px auto; padding: 0 12px; }
+    input { padding: 8px; font-size: 16px; width: 60%; }
+    button { padding: 8px 12px; font-size: 14px; cursor: pointer; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; align-items: center; gap: 8px; padding: 8px; border-bottom: 1px solid #ccc; }
+    li span { flex: 1; }
+    li.completed span { text-decoration: line-through; color: #888; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;My To-Do List&lt;/h1&gt;
+  &lt;input id="task-input" type="text" placeholder="Add a task"&gt;
+  &lt;button id="add-btn"&gt;Add&lt;/button&gt;
+  &lt;ul id="task-list"&gt;&lt;/ul&gt;
+
+  &lt;script&gt;
+    var input = document.getElementById("task-input");
+    var list = document.getElementById("task-list");
+
+    function addTask() {
+      var text = input.value.trim();
+      // TODO 1: If text is empty, do nothing (return)
+
+      // TODO 2: Create an li. Inside it put:
+      //   a span with the task text,
+      //   a button with class "done-btn" and the text "Done",
+      //   a button with class "delete-btn" and the text "Delete"
+
+      // TODO 3: Done button: toggle the class "completed" on the li
+      // TODO 4: Delete button: remove the li
+      // TODO 5: Add the li to the list and clear the input
+    }
+
+    document.getElementById("add-btn").addEventListener("click", addTask);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") addTask();
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<textarea data-role="solution" hidden>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;To-Do List&lt;/title&gt;
+  &lt;style&gt;
+    body { font-family: Arial, sans-serif; max-width: 460px; margin: 20px auto; padding: 0 12px; }
+    input { padding: 8px; font-size: 16px; width: 60%; }
+    button { padding: 8px 12px; font-size: 14px; cursor: pointer; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; align-items: center; gap: 8px; padding: 8px; border-bottom: 1px solid #ccc; }
+    li span { flex: 1; }
+    li.completed span { text-decoration: line-through; color: #888; }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;My To-Do List&lt;/h1&gt;
+  &lt;input id="task-input" type="text" placeholder="Add a task"&gt;
+  &lt;button id="add-btn"&gt;Add&lt;/button&gt;
+  &lt;ul id="task-list"&gt;&lt;/ul&gt;
+
+  &lt;script&gt;
+    var input = document.getElementById("task-input");
+    var list = document.getElementById("task-list");
+
+    function addTask() {
+      var text = input.value.trim();
+      if (text === "") return;
+
+      var li = document.createElement("li");
+
+      var span = document.createElement("span");
+      span.textContent = text;
+
+      var doneBtn = document.createElement("button");
+      doneBtn.className = "done-btn";
+      doneBtn.textContent = "Done";
+      doneBtn.addEventListener("click", function () {
+        li.classList.toggle("completed");
+      });
+
+      var deleteBtn = document.createElement("button");
+      deleteBtn.className = "delete-btn";
+      deleteBtn.textContent = "Delete";
+      deleteBtn.addEventListener("click", function () {
+        li.remove();
+      });
+
+      li.appendChild(span);
+      li.appendChild(doneBtn);
+      li.appendChild(deleteBtn);
+      list.appendChild(li);
+      input.value = "";
+      input.focus();
+    }
+
+    document.getElementById("add-btn").addEventListener("click", addTask);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") addTask();
+    });
+  &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<textarea data-role="tests" hidden>function add(t){ setVal(need("#task-input"),t); need("#add-btn").click(); }
+function items(){ return $$("#task-list li"); }
+test("Adding a task shows it in the list", function(){ var b=items().length; add("Buy milk"); var a=items(); assert(a.length===b+1,"After adding, the list should have one more item."); assert(/Buy milk/.test(a[a.length-1].textContent),"The new item should contain the task text."); });
+test("The input is cleared after adding", function(){ add("Read a book"); assert(need("#task-input").value==="","Clear the input (input.value = \"\") after adding a task."); });
+test("Empty tasks are not added", function(){ var b=items().length; add("   "); assert(items().length===b,"A task made only of spaces should not be added."); });
+test("Each task has Done and Delete buttons", function(){ add("Check buttons"); var li=items().pop(); assert(li.querySelector("button.done-btn"),"Each li needs a button with class done-btn."); assert(li.querySelector("button.delete-btn"),"Each li needs a button with class delete-btn."); });
+test("Done marks a task completed, and clicking again undoes it", function(){ add("Toggle me"); var li=items().pop(); li.querySelector(".done-btn").click(); assert(li.classList.contains("completed"),"Clicking Done should add the class completed to the li."); li.querySelector(".done-btn").click(); assert(!li.classList.contains("completed"),"Clicking Done again should remove the class completed."); });
+test("Delete removes only that task", function(){ add("Delete me"); add("Keep me"); var all=items(); var del=all[all.length-2]; var b=all.length; del.querySelector(".delete-btn").click(); var a=items(); assert(a.length===b-1,"Delete should remove exactly one item."); assert(!/Delete me/.test(a.map(function(x){return x.textContent}).join("|")),"The deleted task is still in the list."); assert(/Keep me/.test(a[a.length-1].textContent),"The other task should stay."); });</textarea>
+</section>
+
+<div class="pager"><a href="js-fundamentals.html">Previous: JavaScript Fundamentals</a><a href="index.html">Back to home</a></div>
+</main>
+<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+<script src="exercises.js"></script>
+</body>
+</html>

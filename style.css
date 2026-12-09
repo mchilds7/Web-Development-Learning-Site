@@ -157,3 +157,27 @@ kbd{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace;font-size:.88em;
 .static-code pre{margin:0}
 .callout{background:var(--sun-soft);border-left:4px solid var(--sun);padding:.7rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0;max-width:75ch}
 .callout p:last-child{margin:0}
+
+/* Component 5: exercises */
+.exercise{padding:2.5rem 0 1.5rem;border-top:1px solid var(--line);scroll-margin-top:4.5rem}
+.exercise:first-of-type{border-top:0}
+.exercise .badge-num{display:inline-block;background:var(--blue);color:#fff;font-weight:700;border-radius:999px;padding:.1rem .8rem;font-size:.9rem;margin-bottom:.4rem}
+.problem{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:0 10px 10px 0;padding:1rem 1.3rem;margin-bottom:1rem}
+.problem h4{margin:.2rem 0 .4rem;font-size:1.05rem}
+.problem ul{margin:.3rem 0 .8rem;padding-left:1.2rem}
+.problem p:last-child,.problem ul:last-child{margin-bottom:0}
+.io{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin:1rem 0}
+.io div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.8rem 1rem}
+.io h4{margin:0 0 .4rem;font-size:.95rem}
+.io pre{margin:0;font-size:.88rem;white-space:pre-wrap}
+details.hint-box{margin:.5rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.5rem 1rem}
+details.hint-box summary{cursor:pointer;font-weight:600}
+.test-results{margin:0 0 1rem}
+.test-summary{font-weight:700;padding:.6rem 1rem;border-radius:8px;margin:0 0 .6rem}
+.test-summary.ok{background:#dff5e7;color:#14532d;border-left:5px solid #2f9e63}
+.test-summary.bad{background:#fde8e6;color:#7a1f16;border-left:5px solid #c0392b}
+.test-list{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.test-list li{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.45rem .8rem}
+.test-list .mark{font-weight:700}
+.test-list .pass .mark{color:#1e8a52}.test-list .fail .mark{color:#c0392b}
+.test-list .why{font-size:.9rem;color:var(--ink-soft);margin-top:.2rem}
