@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaScript Fundamentals | Learn Web Dev</title>
+<meta name="description" content="Learn JavaScript variables, data types, operators, conditionals, loops, functions, arrays, objects, the DOM, events, and user input and output with live examples.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a>
+<nav aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="introduction.html">Introduction to Program Development</a></li>
+<li><a href="ipo.html">Input, Process, and Output</a></li>
+<li><a href="editor.html">Code Editor</a></li>
+<li><a href="html-fundamentals.html">HTML</a></li>
+<li><a href="css-fundamentals.html">CSS</a></li>
+<li><a href="js-fundamentals.html" aria-current="page">JavaScript</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<section class="hero">
+<h1>Part C: JavaScript Fundamentals</h1>
+<p>JavaScript makes web pages interactive. Each topic below has a short explanation and a working example you can edit. Examples that print results show them in a console panel under the example.</p>
+<div class="callout"><p><strong>How to use this page:</strong> every example is live. Edit the code in the dark box and select <strong>Run</strong> (or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>) to see the result. <strong>Reset</strong> restores the original code. Press <kbd>Esc</kbd> then <kbd>Tab</kbd> to leave a code box with the keyboard.</p></div>
+<ul class="toc" aria-label="Topics on this page"><li><a href="#variables">Variables (let, const, var)</a></li><li><a href="#data-types">Data types</a></li><li><a href="#arithmetic">Arithmetic operators</a></li><li><a href="#comparison">Comparison operators</a></li><li><a href="#logical">Logical operators</a></li><li><a href="#conditionals">Conditional statements (if, else if, else)</a></li><li><a href="#loops">Loops (for and while)</a></li><li><a href="#functions">Functions</a></li><li><a href="#arrays-objects">Arrays and objects</a></li><li><a href="#dom">DOM manipulation</a></li><li><a href="#events">Event handling</a></li><li><a href="#input-output">User input and output</a></li></ul>
+</section>
+<section>
+<article class="topic" id="variables"><h3>Variables (let, const, var)</h3>
+<p>A variable is a named container for a value. Use <code>let</code> for values that will change, <code>const</code> for values that will not, and avoid <code>var</code> in new code. <code>let</code> and <code>const</code> are limited to the block (the curly braces) where they are declared; <code>var</code> is not, which can cause surprises.</p>
+<ul class="notes"><li>Reassigning a <code>const</code> causes an error. The example catches it so you can read the message.</li></ul>
+<textarea class="live-src" data-height="200" data-title="Variables" data-console-only>let score = 10;
+score = 15;                 // let can change
+console.log("score:", score);
+
+const pi = 3.14159;         // const cannot change
+try {
+  pi = 3;
+} catch (e) {
+  console.log("Error:", e.message);
+}
+
+if (true) {
+  let insideLet = "let stays inside the block";
+  var insideVar = "var leaks out of the block";
+}
+console.log(typeof insideLet);  // undefined
+console.log(insideVar);</textarea>
+</article>
+<article class="topic" id="data-types"><h3>Data types</h3>
+<p>Every value has a type. JavaScript's main types are <strong>string</strong> (text), <strong>number</strong>, <strong>boolean</strong> (true or false), <strong>undefined</strong> (no value yet), <strong>null</strong> (intentionally empty), <strong>object</strong> (including arrays), plus <strong>bigint</strong> and <strong>symbol</strong>. The <code>typeof</code> operator tells you a value's type.</p>
+<ul class="notes"><li><code>typeof null</code> returns <code>"object"</code>. This is a long-standing quirk of the language.</li></ul>
+<textarea class="live-src" data-height="200" data-title="Data types" data-console-only>console.log("String:   ", typeof "Hello");
+console.log("Number:   ", typeof 42, typeof 3.14);
+console.log("Boolean:  ", typeof true);
+console.log("Undefined:", typeof undefined);
+console.log("Null:     ", typeof null, "(a known quirk)");
+console.log("Array:    ", typeof [1, 2, 3], "| Array.isArray:", Array.isArray([1, 2, 3]));
+console.log("Object:   ", typeof { name: "Sam" });
+console.log("BigInt:   ", typeof 10n);
+console.log("Symbol:   ", typeof Symbol("id"));
+console.log("Function: ", typeof function () {});</textarea>
+</article>
+<article class="topic" id="arithmetic"><h3>Arithmetic operators</h3>
+<p>Arithmetic operators do math: <code>+</code> add, <code>-</code> subtract, <code>*</code> multiply, <code>/</code> divide, <code>%</code> remainder, and <code>**</code> power. <code>++</code> and <code>--</code> add or subtract one. The <code>+</code> operator also joins strings.</p>
+<textarea class="live-src" data-height="200" data-title="Arithmetic" data-console-only>let a = 17, b = 5;
+console.log("a + b =", a + b);
+console.log("a - b =", a - b);
+console.log("a * b =", a * b);
+console.log("a / b =", a / b);
+console.log("a % b =", a % b, "(remainder)");
+console.log("a ** 2 =", a ** 2, "(power)");
+
+let count = 0;
+count++;
+count += 10;               // same as count = count + 10
+console.log("count:", count);
+
+console.log("Joining text:", "Java" + "Script");
+console.log('"5" + 3 =', "5" + 3, "| \"5\" - 3 =", "5" - 3);</textarea>
+</article>
+<article class="topic" id="comparison"><h3>Comparison operators</h3>
+<p>Comparison operators compare two values and give <code>true</code> or <code>false</code>: <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>==</code> (equal after converting types), <code>===</code> (equal with the same type), <code>!=</code>, and <code>!==</code>.</p>
+<ul class="notes"><li>Prefer <code>===</code> and <code>!==</code>. They do not convert types, which avoids bugs.</li></ul>
+<textarea class="live-src" data-height="200" data-title="Comparison" data-console-only>console.log("7 &gt; 3:", 7 &gt; 3);
+console.log("7 &lt;= 7:", 7 &lt;= 7);
+console.log("5 == '5':", 5 == "5", "(converts the type)");
+console.log("5 === '5':", 5 === "5", "(different types)");
+console.log("5 != 3:", 5 != 3);
+console.log("5 !== 5:", 5 !== 5);
+console.log("'apple' &lt; 'banana':", "apple" &lt; "banana");</textarea>
+</article>
+<article class="topic" id="logical"><h3>Logical operators</h3>
+<p>Logical operators combine conditions. <code>&amp;&amp;</code> (AND) is true when both sides are true. <code>||</code> (OR) is true when at least one side is true. <code>!</code> (NOT) flips true and false. The nullish operator <code>??</code> picks a fallback only when the left side is <code>null</code> or <code>undefined</code>.</p>
+<textarea class="live-src" data-height="200" data-title="Logical" data-console-only>let age = 20;
+let hasTicket = true;
+
+console.log("Can enter:", age &gt;= 18 &amp;&amp; hasTicket);
+console.log("Child or senior:", age &lt; 12 || age &gt; 65);
+console.log("No ticket:", !hasTicket);
+
+let nickname;
+console.log("Display name:", nickname ?? "Guest");
+console.log("Empty string with ??:", "" ?? "fallback");
+console.log("Empty string with ||:", "" || "fallback");</textarea>
+</article>
+<article class="topic" id="conditionals"><h3>Conditional statements (if, else if, else)</h3>
+<p>Conditionals let a program choose what to do. <code>if</code> runs code when a condition is true, <code>else if</code> checks another condition, and <code>else</code> runs when nothing above matched. Only the first matching branch runs.</p>
+<ul class="notes"><li>Change the score and select the button to see different branches.</li></ul>
+<textarea class="live-src" data-height="120" data-title="Conditionals">&lt;label&gt;Score (0 to 100): &lt;input id="score" type="number" min="0" max="100" value="85"&gt;&lt;/label&gt;
+&lt;button id="go"&gt;Get grade&lt;/button&gt;
+&lt;p id="result"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("go").addEventListener("click", function () {
+    var score = Number(document.getElementById("score").value);
+    var grade;
+    if (score &gt;= 90) {
+      grade = "A";
+    } else if (score &gt;= 80) {
+      grade = "B";
+    } else if (score &gt;= 70) {
+      grade = "C";
+    } else {
+      grade = "Keep practicing";
+    }
+    document.getElementById("result").textContent = "Score " + score + " gives: " + grade;
+  });
+&lt;/script&gt;</textarea>
+</article>
+<article class="topic" id="loops"><h3>Loops (for and while)</h3>
+<p>Loops repeat code. A <code>for</code> loop is best when you know how many times to repeat: it has a start, a condition, and a step. A <code>while</code> loop repeats as long as its condition stays true, so make sure something inside changes the condition or it never ends. <code>for...of</code> goes through each item of an array.</p>
+<textarea class="live-src" data-height="200" data-title="Loops" data-console-only>// for loop: count from 1 to 5
+for (let i = 1; i &lt;= 5; i++) {
+  console.log("for loop, i =", i);
+}
+
+// while loop: double a number until it passes 100
+let n = 1;
+while (n &lt;= 100) {
+  n = n * 2;
+}
+console.log("while loop ended with n =", n);
+
+// for...of: loop over an array
+const fruits = ["apple", "banana", "cherry"];
+for (const fruit of fruits) {
+  console.log("I like", fruit);
+}</textarea>
+</article>
+<article class="topic" id="functions"><h3>Functions</h3>
+<p>A function is a reusable block of code with a name. You define it once and call it as many times as you want. <strong>Parameters</strong> are the inputs, and <code>return</code> sends back a result. Arrow functions (<code>=&gt;</code>) are a shorter way to write them. Parameters can have default values.</p>
+<textarea class="live-src" data-height="200" data-title="Functions" data-console-only>// Function declaration
+function greet(name) {
+  return "Hello, " + name + "!";
+}
+console.log(greet("Maria"));
+
+// Arrow function
+const square = (x) =&gt; x * x;
+console.log("Square of 7:", square(7));
+
+// Default parameter
+function area(width, height = 10) {
+  return width * height;
+}
+console.log("area(5):", area(5));
+console.log("area(5, 3):", area(5, 3));</textarea>
+</article>
+<article class="topic" id="arrays-objects"><h3>Arrays and objects</h3>
+<p>An <strong>array</strong> is an ordered list of values, read by position starting at 0. An <strong>object</strong> stores named properties as key and value pairs. Arrays have helpful methods such as <code>push</code>, <code>map</code>, and <code>filter</code>. Combining them (an array of objects) is how much real data is stored.</p>
+<textarea class="live-src" data-height="200" data-title="Arrays and objects" data-console-only>// Arrays
+const colors = ["red", "green", "blue"];
+colors.push("yellow");
+console.log("First color:", colors[0]);
+console.log("Length:", colors.length);
+console.log("Uppercase:", colors.map(c =&gt; c.toUpperCase()));
+
+// Objects
+const student = { name: "Ana", age: 16, subjects: ["Math", "Art"] };
+student.age = 17;                       // change a property
+student.grade = "A";                    // add a property
+console.log(student.name + " is " + student.age);
+console.log(student);
+
+// Array of objects
+const scores = [{ n: "Ana", s: 90 }, { n: "Ben", s: 62 }, { n: "Cy", s: 75 }];
+console.log("Passing:", scores.filter(p =&gt; p.s &gt;= 70).map(p =&gt; p.n));</textarea>
+</article>
+<article class="topic" id="dom"><h3>DOM manipulation</h3>
+<p>The DOM (Document Object Model) is the browser's live model of your page. JavaScript can find elements with <code>document.getElementById()</code> or <code>document.querySelector()</code>, then change their text (<code>textContent</code>), styles, classes (<code>classList</code>), or even create new elements with <code>createElement()</code> and <code>appendChild()</code>.</p>
+<textarea class="live-src" data-height="250" data-title="DOM manipulation">&lt;style&gt;
+  .highlight { background: #fff4cc; border-left: 4px solid #f2b705; padding: 6px; }
+&lt;/style&gt;
+&lt;h3 id="title"&gt;Original title&lt;/h3&gt;
+&lt;ul id="list"&gt;&lt;li&gt;Item 1&lt;/li&gt;&lt;/ul&gt;
+&lt;button id="change"&gt;Change text&lt;/button&gt;
+&lt;button id="style"&gt;Toggle highlight&lt;/button&gt;
+&lt;button id="add"&gt;Add list item&lt;/button&gt;
+
+&lt;script&gt;
+  var title = document.getElementById("title");
+  var list = document.querySelector("#list");
+
+  document.getElementById("change").addEventListener("click", function () {
+    title.textContent = "The title was changed by JavaScript";
+    title.style.color = "#1f5fbf";
+  });
+  document.getElementById("style").addEventListener("click", function () {
+    title.classList.toggle("highlight");
+  });
+  document.getElementById("add").addEventListener("click", function () {
+    var li = document.createElement("li");
+    li.textContent = "Item " + (list.children.length + 1);
+    list.appendChild(li);
+  });
+&lt;/script&gt;</textarea>
+</article>
+<article class="topic" id="events"><h3>Event handling</h3>
+<p>An event is something that happens on the page: a click, a key press, moving the mouse, typing in a field. You react to events with <code>addEventListener(eventName, function)</code>. The function receives an event object with details such as which key was pressed.</p>
+<textarea class="live-src" data-height="200" data-title="Events">&lt;div id="box" style="padding:20px;background:#e6eefa;border:2px solid #1f5fbf;border-radius:8px;text-align:center"&gt;
+  Move the mouse over me or click me
+&lt;/div&gt;
+&lt;p&gt;&lt;input id="typing" placeholder="Type here"&gt; &lt;span id="count"&gt;0 characters&lt;/span&gt;&lt;/p&gt;
+&lt;p id="key"&gt;Press a key while the box above the text is focused.&lt;/p&gt;
+
+&lt;script&gt;
+  var box = document.getElementById("box");
+  box.addEventListener("mouseover", function () { box.style.background = "#fff4cc"; });
+  box.addEventListener("mouseout", function () { box.style.background = "#e6eefa"; });
+  box.addEventListener("click", function () { box.textContent = "You clicked at x=" + event.offsetX; });
+
+  var input = document.getElementById("typing");
+  input.addEventListener("input", function () {
+    document.getElementById("count").textContent = input.value.length + " characters";
+  });
+  input.addEventListener("keydown", function (e) {
+    document.getElementById("key").textContent = "You pressed: " + e.key;
+  });
+&lt;/script&gt;</textarea>
+</article>
+<article class="topic" id="input-output"><h3>User input and output</h3>
+<p>Programs get input from users and show output. Simple built-in tools are <code>prompt()</code> (asks for text), <code>confirm()</code> (asks OK or Cancel), and <code>alert()</code> (shows a message). On real pages, developers usually read from form fields and write results into the page with <code>textContent</code>. <code>console.log()</code> prints for developers. This ties back to the Input, Process, Output lesson.</p>
+<ul class="notes"><li>The first example opens pop-up dialogs, so it starts only when you select Run.</li><li>The second example uses an input field and writes the output to the page.</li></ul>
+<textarea class="live-src" data-height="110" data-title="prompt, confirm, alert" data-auto="false">&lt;p&gt;Select Run in the toolbar and answer the pop-ups.&lt;/p&gt;
+&lt;p id="out"&gt;&lt;/p&gt;
+&lt;script&gt;
+  let name = prompt("What is your name?");
+  let likes = confirm("Do you like coding?");
+  if (name) {
+    alert("Hello, " + name + "!");
+    document.getElementById("out").textContent =
+      name + (likes ? " likes coding." : " is still deciding about coding.");
+  }
+&lt;/script&gt;</textarea>
+<textarea class="live-src" data-height="190" data-title="Input field and page output">&lt;label&gt;Enter a number: &lt;input id="num" type="number" value="6"&gt;&lt;/label&gt;
+&lt;button id="calc"&gt;Show the times table&lt;/button&gt;
+&lt;ul id="table"&gt;&lt;/ul&gt;
+
+&lt;script&gt;
+  document.getElementById("calc").addEventListener("click", function () {
+    var n = Number(document.getElementById("num").value);
+    var list = document.getElementById("table");
+    list.textContent = "";                        // clear old output
+    for (var i = 1; i &lt;= 5; i++) {
+      var li = document.createElement("li");
+      li.textContent = n + " x " + i + " = " + (n * i);
+      list.appendChild(li);
+    }
+    console.log("Table built for " + n);
+  });
+&lt;/script&gt;</textarea>
+</article>
+</section>
+<div class="pager"><a href="css-fundamentals.html">Previous: CSS Fundamentals</a><a href="index.html">Next: Home</a></div>
+</main>
+<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+<script src="live.js"></script>
+</body>
+</html>

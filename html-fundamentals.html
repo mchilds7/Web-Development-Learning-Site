@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML Fundamentals | Learn Web Dev</title>
+<meta name="description" content="Learn HTML document structure, headings, links, images, lists, tables, forms, buttons, multimedia, semantic elements, and containers with live examples.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a>
+<nav aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="introduction.html">Introduction to Program Development</a></li>
+<li><a href="ipo.html">Input, Process, and Output</a></li>
+<li><a href="editor.html">Code Editor</a></li>
+<li><a href="html-fundamentals.html" aria-current="page">HTML</a></li>
+<li><a href="css-fundamentals.html">CSS</a></li>
+<li><a href="js-fundamentals.html">JavaScript</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<section class="hero">
+<h1>Part A: HTML Fundamentals</h1>
+<p>HTML (HyperText Markup Language) gives a web page its structure and content. Each topic below has a short explanation and a working example you can edit.</p>
+<div class="callout"><p><strong>How to use this page:</strong> every example is live. Edit the code in the dark box and select <strong>Run</strong> (or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>) to see the result. <strong>Reset</strong> restores the original code. Press <kbd>Esc</kbd> then <kbd>Tab</kbd> to leave a code box with the keyboard.</p></div>
+<ul class="toc" aria-label="Topics on this page"><li><a href="#structure">HTML document structure</a></li><li><a href="#headings">Headings and paragraphs</a></li><li><a href="#links-images">Links and images</a></li><li><a href="#lists-tables">Lists and tables</a></li><li><a href="#forms">Forms and input fields</a></li><li><a href="#buttons">Buttons</a></li><li><a href="#multimedia">Multimedia: audio and video</a></li><li><a href="#semantic">Semantic HTML elements</a></li><li><a href="#div">Divisions and containers</a></li></ul>
+</section>
+<section>
+<article class="topic" id="structure"><h3>HTML document structure</h3>
+<p>Every HTML page follows the same basic outline. The <code>&lt;!DOCTYPE html&gt;</code> line tells the browser this is modern HTML. The <code>&lt;html&gt;</code> element wraps everything. Inside it, the <code>&lt;head&gt;</code> holds information about the page, and the <code>&lt;body&gt;</code> holds what visitors see.</p>
+<ul class="notes"><li><code>&lt;meta charset&gt;</code> sets the text encoding so letters and symbols display correctly.</li><li><code>&lt;title&gt;</code> sets the text shown in the browser tab. It does not appear in the preview below.</li><li><code>lang="en"</code> tells browsers and screen readers the page language.</li></ul>
+<textarea class="live-src" data-height="130" data-title="Document structure">&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;My First Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, web!&lt;/h1&gt;
+  &lt;p&gt;This text is inside the body, so it appears on the page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+</article>
+<article class="topic" id="headings"><h3>Headings and paragraphs</h3>
+<p>Headings (<code>&lt;h1&gt;</code> to <code>&lt;h6&gt;</code>) create an outline. Use one <code>&lt;h1&gt;</code> for the main title and lower levels for sections. Paragraphs use <code>&lt;p&gt;</code>.</p>
+<ul class="notes"><li><code>&lt;strong&gt;</code> marks important text (usually bold) and <code>&lt;em&gt;</code> marks emphasis (usually italic).</li><li><code>&lt;br&gt;</code> makes a line break and <code>&lt;hr&gt;</code> draws a horizontal line.</li></ul>
+<textarea class="live-src" data-height="420" data-title="Headings and paragraphs">&lt;h1&gt;Heading level 1&lt;/h1&gt;
+&lt;h2&gt;Heading level 2&lt;/h2&gt;
+&lt;h3&gt;Heading level 3&lt;/h3&gt;
+&lt;h4&gt;Heading level 4&lt;/h4&gt;
+&lt;h5&gt;Heading level 5&lt;/h5&gt;
+&lt;h6&gt;Heading level 6&lt;/h6&gt;
+&lt;p&gt;This is a paragraph with &lt;strong&gt;important&lt;/strong&gt; and &lt;em&gt;emphasized&lt;/em&gt; text.&lt;/p&gt;
+&lt;p&gt;This line ends here.&lt;br&gt;This one starts on a new line.&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;A paragraph after a horizontal rule.&lt;/p&gt;</textarea>
+</article>
+<article class="topic" id="links-images"><h3>Links and images</h3>
+<p>The anchor element <code>&lt;a&gt;</code> creates a link. Its <code>href</code> attribute holds the destination. The image element <code>&lt;img&gt;</code> shows a picture from its <code>src</code> file. Always add <code>alt</code> text that describes the image for people who cannot see it.</p>
+<ul class="notes"><li>Use <code>target="_blank"</code> with <code>rel="noopener"</code> to open a link in a new tab safely.</li><li>A link that starts with <code>#</code> jumps to the element with that <code>id</code> on the same page.</li><li>The image below is the file <code>media/sample.svg</code> from this site.</li></ul>
+<textarea class="live-src" data-height="260" data-title="Links and images">&lt;p&gt;&lt;a href="https://developer.mozilla.org" target="_blank" rel="noopener"&gt;Visit MDN Web Docs (new tab)&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;a href="#bottom"&gt;Jump to the bottom of this page&lt;/a&gt;&lt;/p&gt;
+&lt;img src="media/sample.svg" alt="Green mountains under a blue sky with a yellow sun" width="300"&gt;
+&lt;div style="height:120px"&gt;&lt;/div&gt;
+&lt;p id="bottom"&gt;You jumped here with an anchor link.&lt;/p&gt;</textarea>
+</article>
+<article class="topic" id="lists-tables"><h3>Lists and tables</h3>
+<p>Use <code>&lt;ul&gt;</code> for an unordered (bulleted) list, <code>&lt;ol&gt;</code> for an ordered (numbered) list, and <code>&lt;li&gt;</code> for each item. Tables arrange data in rows (<code>&lt;tr&gt;</code>) and cells (<code>&lt;th&gt;</code> for headers, <code>&lt;td&gt;</code> for data).</p>
+<ul class="notes"><li><code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, and <code>&lt;caption&gt;</code> add structure and meaning to a table.</li><li><code>colspan</code> makes a cell stretch across several columns.</li></ul>
+<textarea class="live-src" data-height="520" data-title="Lists and tables">&lt;h4&gt;Unordered list&lt;/h4&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS
+    &lt;ul&gt;&lt;li&gt;Flexbox&lt;/li&gt;&lt;li&gt;Grid&lt;/li&gt;&lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h4&gt;Ordered list&lt;/h4&gt;
+&lt;ol&gt;
+  &lt;li&gt;Plan&lt;/li&gt;
+  &lt;li&gt;Build&lt;/li&gt;
+  &lt;li&gt;Test&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;h4&gt;Table&lt;/h4&gt;
+&lt;style&gt;
+  table { border-collapse: collapse; }
+  th, td { border: 1px solid #888; padding: 6px 12px; }
+  th { background: #e6eefa; }
+&lt;/style&gt;
+&lt;table&gt;
+  &lt;caption&gt;Quiz scores&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Student&lt;/th&gt;&lt;th&gt;Test 1&lt;/th&gt;&lt;th&gt;Test 2&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Ana&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;td&gt;85&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Ben&lt;/td&gt;&lt;td&gt;78&lt;/td&gt;&lt;td&gt;82&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td colspan="3"&gt;Scores are out of 100&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</textarea>
+</article>
+<article class="topic" id="forms"><h3>Forms and input fields</h3>
+<p>Forms collect information from visitors. A <code>&lt;form&gt;</code> contains fields such as <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, and <code>&lt;textarea&gt;</code>. Each field should have a <code>&lt;label&gt;</code> linked by matching <code>for</code> and <code>id</code> values.</p>
+<ul class="notes"><li>The <code>type</code> attribute changes the input: <code>text</code>, <code>email</code>, <code>password</code>, <code>number</code>, <code>checkbox</code>, <code>radio</code>, and more.</li><li><code>required</code>, <code>min</code>, <code>max</code>, and <code>minlength</code> make the browser check the input before submitting.</li><li>In this example, JavaScript stops the real submission and shows the entered values instead. Try leaving a required field empty.</li></ul>
+<textarea class="live-src" data-height="560" data-title="Forms">&lt;form id="signup"&gt;
+  &lt;p&gt;&lt;label for="name"&gt;Name&lt;/label&gt;&lt;br&gt;
+  &lt;input type="text" id="name" required placeholder="Your name"&gt;&lt;/p&gt;
+
+  &lt;p&gt;&lt;label for="email"&gt;Email&lt;/label&gt;&lt;br&gt;
+  &lt;input type="email" id="email" required&gt;&lt;/p&gt;
+
+  &lt;p&gt;&lt;label for="age"&gt;Age&lt;/label&gt;&lt;br&gt;
+  &lt;input type="number" id="age" min="5" max="120" value="18"&gt;&lt;/p&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Favorite language&lt;/legend&gt;
+    &lt;label&gt;&lt;input type="radio" name="lang" value="HTML" checked&gt; HTML&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="lang" value="CSS"&gt; CSS&lt;/label&gt;
+    &lt;label&gt;&lt;input type="radio" name="lang" value="JavaScript"&gt; JavaScript&lt;/label&gt;
+  &lt;/fieldset&gt;
+
+  &lt;p&gt;&lt;label for="level"&gt;Level&lt;/label&gt;&lt;br&gt;
+  &lt;select id="level"&gt;
+    &lt;option&gt;Beginner&lt;/option&gt;
+    &lt;option&gt;Intermediate&lt;/option&gt;
+  &lt;/select&gt;&lt;/p&gt;
+
+  &lt;p&gt;&lt;label for="note"&gt;Comments&lt;/label&gt;&lt;br&gt;
+  &lt;textarea id="note" rows="2" cols="30"&gt;&lt;/textarea&gt;&lt;/p&gt;
+
+  &lt;p&gt;&lt;label&gt;&lt;input type="checkbox" id="news"&gt; Send me news&lt;/label&gt;&lt;/p&gt;
+  &lt;button type="submit"&gt;Sign up&lt;/button&gt;
+&lt;/form&gt;
+&lt;p id="msg"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("signup").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var lang = document.querySelector("input[name=lang]:checked").value;
+    document.getElementById("msg").textContent =
+      "Thanks, " + document.getElementById("name").value +
+      "! Favorite: " + lang + ". News: " + document.getElementById("news").checked;
+  });
+&lt;/script&gt;</textarea>
+</article>
+<article class="topic" id="buttons"><h3>Buttons</h3>
+<p>The <code>&lt;button&gt;</code> element creates a clickable button. On its own it does nothing; JavaScript or a form gives it a job. Use <code>type="button"</code> for buttons that are not submitting a form, and add <code>disabled</code> to turn one off.</p>
+<textarea class="live-src" data-height="130" data-title="Buttons">&lt;button type="button" id="hello"&gt;Say hello&lt;/button&gt;
+&lt;button type="button" id="count"&gt;Clicked 0 times&lt;/button&gt;
+&lt;button type="button" disabled&gt;Disabled&lt;/button&gt;
+&lt;p id="out"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+  document.getElementById("hello").addEventListener("click", function () {
+    document.getElementById("out").textContent = "Hello from a button!";
+  });
+  var n = 0;
+  var c = document.getElementById("count");
+  c.addEventListener("click", function () {
+    n++;
+    c.textContent = "Clicked " + n + " times";
+  });
+&lt;/script&gt;</textarea>
+</article>
+<article class="topic" id="multimedia"><h3>Multimedia: audio and video</h3>
+<p>The <code>&lt;audio&gt;</code> and <code>&lt;video&gt;</code> elements play media without plug-ins. Add <code>controls</code> to show play and volume controls. Use several <code>&lt;source&gt;</code> elements so the browser can pick a format it supports. Text inside the element appears if the browser cannot play the media.</p>
+<ul class="notes"><li>These examples use the files <code>media/beep.wav</code>, <code>media/clip.mp4</code>, and <code>media/clip.webm</code> from this site. Keep the <code>media</code> folder next to the pages.</li></ul>
+<textarea class="live-src" data-height="330" data-title="Audio and video">&lt;h4&gt;Audio&lt;/h4&gt;
+&lt;audio controls&gt;
+  &lt;source src="media/beep.wav" type="audio/wav"&gt;
+  Your browser does not support the audio element.
+&lt;/audio&gt;
+
+&lt;h4&gt;Video&lt;/h4&gt;
+&lt;video controls width="320"&gt;
+  &lt;source src="media/clip.mp4" type="video/mp4"&gt;
+  &lt;source src="media/clip.webm" type="video/webm"&gt;
+  Your browser does not support the video element.
+&lt;/video&gt;</textarea>
+</article>
+<article class="topic" id="semantic"><h3>Semantic HTML elements</h3>
+<p>Semantic elements describe the meaning of each part of a page instead of only grouping it. They help search engines, screen readers, and other developers understand your page. Common ones are <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;figure&gt;</code>, and <code>&lt;footer&gt;</code>.</p>
+<ul class="notes"><li>The dashed outlines below were added with CSS so you can see each element. The elements themselves do not draw outlines.</li></ul>
+<textarea class="live-src" data-height="520" data-title="Semantic HTML">&lt;style&gt;
+  body &gt; *, main &gt; * { border: 2px dashed #1f5fbf; margin: 6px 0; padding: 6px 10px; }
+  main { border-style: solid; }
+  small { color: #555; }
+&lt;/style&gt;
+&lt;header&gt;&lt;strong&gt;&amp;lt;header&amp;gt;&lt;/strong&gt; Site title and logo&lt;/header&gt;
+&lt;nav&gt;&lt;strong&gt;&amp;lt;nav&amp;gt;&lt;/strong&gt; &lt;a href="#"&gt;Home&lt;/a&gt; | &lt;a href="#"&gt;About&lt;/a&gt; | &lt;a href="#"&gt;Contact&lt;/a&gt;&lt;/nav&gt;
+&lt;main&gt;
+  &lt;strong&gt;&amp;lt;main&amp;gt;&lt;/strong&gt; The main content of the page
+  &lt;section&gt;&lt;strong&gt;&amp;lt;section&amp;gt;&lt;/strong&gt; A themed group of content&lt;/section&gt;
+  &lt;article&gt;&lt;strong&gt;&amp;lt;article&amp;gt;&lt;/strong&gt; A self-contained post
+    &lt;figure&gt;
+      &lt;img src="media/sample.svg" alt="Mountains" width="120"&gt;
+      &lt;figcaption&gt;&lt;strong&gt;&amp;lt;figure&amp;gt;&lt;/strong&gt; with a &lt;strong&gt;&amp;lt;figcaption&amp;gt;&lt;/strong&gt;&lt;/figcaption&gt;
+    &lt;/figure&gt;
+  &lt;/article&gt;
+  &lt;aside&gt;&lt;strong&gt;&amp;lt;aside&amp;gt;&lt;/strong&gt; Related side content&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;&lt;strong&gt;&amp;lt;footer&amp;gt;&lt;/strong&gt; &lt;small&gt;Copyright and links&lt;/small&gt;&lt;/footer&gt;</textarea>
+</article>
+<article class="topic" id="div"><h3>Divisions and containers</h3>
+<p><code>&lt;div&gt;</code> is a block-level container that groups other elements so you can style or move them together. <code>&lt;span&gt;</code> is an inline container for part of a line of text. Neither has meaning on its own, so prefer semantic elements when one fits. Use <code>class</code> for styles shared by many elements and <code>id</code> for one unique element.</p>
+<textarea class="live-src" data-height="300" data-title="Divisions and containers">&lt;style&gt;
+  .card { border: 2px solid #1f5fbf; border-radius: 8px; padding: 10px; margin-bottom: 10px; }
+  .card.featured { background: #fff4cc; border-color: #f2b705; }
+  .tag { background: #1f5fbf; color: white; padding: 1px 8px; border-radius: 10px; font-size: 0.85em; }
+  #special { text-decoration: underline; }
+&lt;/style&gt;
+
+&lt;div class="card"&gt;
+  &lt;h4&gt;Basic card&lt;/h4&gt;
+  &lt;p&gt;This text is inside a &lt;code&gt;div&lt;/code&gt;. It has a &lt;span class="tag"&gt;span&lt;/span&gt; inside the sentence.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;div class="card featured" id="special"&gt;
+  &lt;h4&gt;Featured card&lt;/h4&gt;
+  &lt;p&gt;This div has two classes and one id.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+</article>
+</section>
+<div class="pager"><a href="editor.html">Previous: Code Editor</a><a href="css-fundamentals.html">Next: CSS Fundamentals</a></div>
+</main>
+<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+<script src="live.js"></script>
+</body>
+</html>

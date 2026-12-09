@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Fundamentals | Learn Web Dev</title>
+<meta name="description" content="Learn CSS: inline, internal and external styles, selectors, colors, fonts, spacing, borders, box model, flexbox, grid, responsive design, and media queries.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a>
+<nav aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="introduction.html">Introduction to Program Development</a></li>
+<li><a href="ipo.html">Input, Process, and Output</a></li>
+<li><a href="editor.html">Code Editor</a></li>
+<li><a href="html-fundamentals.html">HTML</a></li>
+<li><a href="css-fundamentals.html" aria-current="page">CSS</a></li>
+<li><a href="js-fundamentals.html">JavaScript</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<section class="hero">
+<h1>Part B: CSS Fundamentals</h1>
+<p>CSS (Cascading Style Sheets) controls how HTML looks: colors, fonts, spacing, and layout. Each topic below has a short explanation and a working example you can edit.</p>
+<div class="callout"><p><strong>How to use this page:</strong> every example is live. Edit the code in the dark box and select <strong>Run</strong> (or press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>) to see the result. <strong>Reset</strong> restores the original code. Press <kbd>Esc</kbd> then <kbd>Tab</kbd> to leave a code box with the keyboard.</p></div>
+<ul class="toc" aria-label="Topics on this page"><li><a href="#css-types">Inline, internal, and external CSS</a></li><li><a href="#selectors">Selectors and properties</a></li><li><a href="#colors">Colors and backgrounds</a></li><li><a href="#fonts">Fonts and text formatting</a></li><li><a href="#spacing">Margins and padding</a></li><li><a href="#borders">Borders and shadows</a></li><li><a href="#box-model">The CSS box model</a></li><li><a href="#flexbox">Flexbox</a></li><li><a href="#grid">CSS Grid</a></li><li><a href="#responsive">Responsive web design</a></li><li><a href="#media-queries">Media queries</a></li></ul>
+</section>
+<section>
+<article class="topic" id="css-types"><h3>Inline, internal, and external CSS</h3>
+<p>CSS (Cascading Style Sheets) controls how HTML looks. There are three ways to add it. <strong>Inline</strong> CSS goes in an element's <code>style</code> attribute and affects only that element. <strong>Internal</strong> CSS goes in a <code>&lt;style&gt;</code> element in the page and affects that page. <strong>External</strong> CSS lives in a separate <code>.css</code> file linked with <code>&lt;link&gt;</code>, so many pages can share it.</p>
+<ul class="notes"><li>External CSS is best for whole websites. This site uses it: every page links to <code>style.css</code>.</li><li>When rules conflict, inline styles beat internal and external styles, and later rules beat earlier ones of the same strength.</li></ul>
+<textarea class="live-src" data-height="130" data-title="Inline and internal CSS">&lt;style&gt;
+  /* Internal CSS: applies to the whole page */
+  p { color: #1f5fbf; font-size: 18px; }
+&lt;/style&gt;
+
+&lt;p&gt;This paragraph is styled by internal CSS.&lt;/p&gt;
+&lt;p style="color: crimson; font-weight: bold;"&gt;This paragraph uses inline CSS, which wins.&lt;/p&gt;</textarea>
+<div class="static-code"><p class="cap">External CSS needs two files, so it is shown as code. In the HTML page:</p><pre><code>&lt;head&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;</code></pre></div>
+<div class="static-code"><p class="cap">And in the separate file style.css:</p><pre><code>p {
+  color: #1f5fbf;
+  font-size: 18px;
+}</code></pre></div>
+</article>
+<article class="topic" id="selectors"><h3>Selectors and properties</h3>
+<p>A CSS rule has a <strong>selector</strong> (what to style) and a block of <strong>declarations</strong> in curly braces. Each declaration is a <strong>property</strong>, a colon, a <strong>value</strong>, and a semicolon, such as <code>color: red;</code>.</p>
+<ul class="notes"><li><code>p</code> selects every paragraph (element selector). <code>.note</code> selects elements with <code>class="note"</code>. <code>#title</code> selects the one element with that <code>id</code>.</li><li><code>ul li</code> selects list items inside a list (descendant selector). <code>a:hover</code> styles a link when the pointer is over it. <code>input[type="text"]</code> selects by attribute.</li></ul>
+<textarea class="live-src" data-height="300" data-title="Selectors">&lt;style&gt;
+  p { color: #333; }                       /* element */
+  .note { background: #fff4cc; padding: 6px; }   /* class */
+  #title { color: #1f5fbf; }               /* id */
+  ul li { list-style: square; }            /* descendant */
+  a:hover { color: crimson; }              /* pseudo-class */
+  input[type="text"] { border: 2px solid #1f5fbf; } /* attribute */
+&lt;/style&gt;
+
+&lt;h2 id="title"&gt;Selectors&lt;/h2&gt;
+&lt;p&gt;A normal paragraph.&lt;/p&gt;
+&lt;p class="note"&gt;A paragraph with the note class.&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;First item&lt;/li&gt;&lt;li&gt;Second item&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;&lt;a href="#"&gt;Hover over this link&lt;/a&gt;&lt;/p&gt;
+&lt;input type="text" placeholder="Styled text input"&gt;</textarea>
+</article>
+<article class="topic" id="colors"><h3>Colors and backgrounds</h3>
+<p>Colors can be written as names (<code>tomato</code>), hex codes (<code>#1f5fbf</code>), <code>rgb()</code>, or <code>hsl()</code>. Add transparency with <code>rgba()</code> or <code>hsla()</code>. The <code>background</code> properties set a color, an image, or a gradient behind an element.</p>
+<textarea class="live-src" data-height="330" data-title="Colors and backgrounds">&lt;style&gt;
+  .box { padding: 12px; margin: 6px 0; border-radius: 6px; }
+  .named { background: tomato; color: white; }
+  .hex { background: #1f5fbf; color: white; }
+  .rgb { background: rgb(47, 158, 99); color: white; }
+  .hsl { background: hsl(45, 95%, 48%); color: #12263a; }
+  .alpha { background: rgba(31, 95, 191, 0.3); }
+  .gradient { background: linear-gradient(90deg, #1f5fbf, #f2b705); color: white; }
+&lt;/style&gt;
+&lt;div class="box named"&gt;Named color: tomato&lt;/div&gt;
+&lt;div class="box hex"&gt;Hex color: #1f5fbf&lt;/div&gt;
+&lt;div class="box rgb"&gt;rgb(47, 158, 99)&lt;/div&gt;
+&lt;div class="box hsl"&gt;hsl(45, 95%, 48%)&lt;/div&gt;
+&lt;div class="box alpha"&gt;rgba with 30% opacity&lt;/div&gt;
+&lt;div class="box gradient"&gt;linear-gradient background&lt;/div&gt;</textarea>
+</article>
+<article class="topic" id="fonts"><h3>Fonts and text formatting</h3>
+<p>Text properties control how words look. <code>font-family</code> picks the typeface (always list fallbacks), <code>font-size</code> and <code>font-weight</code> set size and boldness, and <code>line-height</code> sets the space between lines. Other useful properties are <code>text-align</code>, <code>text-transform</code>, <code>text-decoration</code>, and <code>letter-spacing</code>.</p>
+<textarea class="live-src" data-height="360" data-title="Fonts and text">&lt;style&gt;
+  .serif   { font-family: Georgia, "Times New Roman", serif; font-size: 20px; }
+  .mono    { font-family: "Courier New", monospace; font-weight: bold; }
+  .italic  { font-style: italic; }
+  .spaced  { letter-spacing: 4px; text-transform: uppercase; }
+  .center  { text-align: center; text-decoration: underline; }
+  .tall    { line-height: 2; max-width: 300px; }
+&lt;/style&gt;
+&lt;p class="serif"&gt;Serif font at 20 pixels&lt;/p&gt;
+&lt;p class="mono"&gt;Monospace and bold&lt;/p&gt;
+&lt;p class="italic"&gt;Italic text&lt;/p&gt;
+&lt;p class="spaced"&gt;Uppercase with letter spacing&lt;/p&gt;
+&lt;p class="center"&gt;Centered and underlined&lt;/p&gt;
+&lt;p class="tall"&gt;This paragraph has a line height of 2, so the lines are spread out for easier reading.&lt;/p&gt;</textarea>
+</article>
+<article class="topic" id="spacing"><h3>Margins and padding</h3>
+<p><strong>Padding</strong> is the space inside an element, between its content and its border. <strong>Margin</strong> is the space outside an element, between it and its neighbors. You can set all sides at once (<code>padding: 10px</code>), or use two, three, or four values: <code>10px 20px</code> sets top/bottom then left/right.</p>
+<textarea class="live-src" data-height="190" data-title="Margins and padding">&lt;style&gt;
+  .demo { background: #bfe3ff; border: 2px solid #1f5fbf; display: inline-block; }
+  .pad  { padding: 30px; }
+  .mar  { margin: 20px; padding: 6px; }
+  .mix  { padding: 5px 30px; }
+&lt;/style&gt;
+&lt;div class="demo pad"&gt;padding: 30px&lt;/div&gt;
+&lt;div class="demo mar"&gt;margin: 20px (space around the box)&lt;/div&gt;
+&lt;br&gt;
+&lt;div class="demo mix"&gt;padding: 5px 30px (top/bottom, left/right)&lt;/div&gt;</textarea>
+</article>
+<article class="topic" id="borders"><h3>Borders and shadows</h3>
+<p>The <code>border</code> shorthand sets width, style, and color (<code>2px solid black</code>). <code>border-radius</code> rounds the corners. <code>box-shadow</code> adds a shadow around an element (offset-x, offset-y, blur, color) and <code>text-shadow</code> adds one to text.</p>
+<textarea class="live-src" data-height="380" data-title="Borders and shadows">&lt;style&gt;
+  .b { padding: 14px; margin: 12px 0; max-width: 300px; }
+  .solid  { border: 3px solid #1f5fbf; }
+  .dashed { border: 3px dashed #f2b705; border-radius: 12px; }
+  .round  { border: 2px solid #12263a; border-radius: 50px; text-align: center; }
+  .shadow { box-shadow: 6px 6px 12px rgba(0, 0, 0, 0.35); background: white; }
+  h2 { text-shadow: 2px 2px 4px #f2b705; }
+&lt;/style&gt;
+&lt;h2&gt;Text shadow&lt;/h2&gt;
+&lt;div class="b solid"&gt;Solid border&lt;/div&gt;
+&lt;div class="b dashed"&gt;Dashed border, rounded&lt;/div&gt;
+&lt;div class="b round"&gt;Pill shape&lt;/div&gt;
+&lt;div class="b shadow"&gt;Box shadow&lt;/div&gt;</textarea>
+</article>
+<article class="topic" id="box-model"><h3>The CSS box model</h3>
+<p>Every element is a rectangular box made of four layers, from inside to outside: <strong>content</strong>, <strong>padding</strong>, <strong>border</strong>, and <strong>margin</strong>. By default (<code>box-sizing: content-box</code>), <code>width</code> sets only the content, so padding and border make the box wider. With <code>box-sizing: border-box</code>, the width includes padding and border, which is easier to plan.</p>
+<ul class="notes"><li>The script below measures both boxes. Change the padding or border and run again to see the totals change.</li></ul>
+<textarea class="live-src" data-height="230" data-title="Box model">&lt;style&gt;
+  .box { width: 200px; padding: 20px; border: 5px solid #1f5fbf; margin: 10px 0; background: #bfe3ff; }
+  .border-box { box-sizing: border-box; }
+&lt;/style&gt;
+&lt;div class="box" id="a"&gt;content-box (default)&lt;/div&gt;
+&lt;div class="box border-box" id="b"&gt;border-box&lt;/div&gt;
+&lt;p id="info"&gt;&lt;/p&gt;
+&lt;script&gt;
+  var a = document.getElementById("a").offsetWidth;
+  var b = document.getElementById("b").offsetWidth;
+  document.getElementById("info").textContent =
+    "Total width: content-box = " + a + "px, border-box = " + b + "px (both set width: 200px)";
+&lt;/script&gt;</textarea>
+<div class="static-code"><p class="cap">Common practice: apply border-box to everything at the start of a stylesheet.</p><pre><code>* {
+  box-sizing: border-box;
+}</code></pre></div>
+</article>
+<article class="topic" id="flexbox"><h3>Flexbox</h3>
+<p>Flexbox arranges items in one direction (a row or a column). Set <code>display: flex</code> on the container. Then <code>justify-content</code> spaces items along the main axis, <code>align-items</code> aligns them across it, <code>gap</code> adds space between them, and <code>flex-wrap</code> lets them move to a new line.</p>
+<textarea class="live-src" data-height="300" data-title="Flexbox">&lt;style&gt;
+  .row { display: flex; gap: 10px; justify-content: space-between; align-items: center;
+         background: #e6eefa; padding: 10px; margin-bottom: 14px; }
+  .item { background: #1f5fbf; color: white; padding: 12px 18px; border-radius: 6px; }
+  .item.tall { padding: 30px 18px; }
+  .grow { flex: 1; }
+&lt;/style&gt;
+&lt;p&gt;justify-content: space-between; align-items: center&lt;/p&gt;
+&lt;div class="row"&gt;
+  &lt;div class="item"&gt;One&lt;/div&gt;
+  &lt;div class="item tall"&gt;Two&lt;/div&gt;
+  &lt;div class="item"&gt;Three&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;flex: 1 makes the middle item fill the space&lt;/p&gt;
+&lt;div class="row"&gt;
+  &lt;div class="item"&gt;One&lt;/div&gt;
+  &lt;div class="item grow"&gt;Two (grows)&lt;/div&gt;
+  &lt;div class="item"&gt;Three&lt;/div&gt;
+&lt;/div&gt;</textarea>
+</article>
+<article class="topic" id="grid"><h3>CSS Grid</h3>
+<p>Grid arranges items in rows and columns at the same time. Set <code>display: grid</code>, then define columns with <code>grid-template-columns</code>. The <code>fr</code> unit means a fraction of the free space, and <code>repeat()</code> avoids repeating yourself. Items can stretch across several cells with <code>grid-column: span 2</code>.</p>
+<textarea class="live-src" data-height="230" data-title="Grid">&lt;style&gt;
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .cell { background: #2f9e63; color: white; padding: 18px; text-align: center; border-radius: 6px; }
+  .wide { grid-column: span 2; background: #1f5fbf; }
+&lt;/style&gt;
+&lt;div class="grid"&gt;
+  &lt;div class="cell"&gt;1&lt;/div&gt;
+  &lt;div class="cell"&gt;2&lt;/div&gt;
+  &lt;div class="cell"&gt;3&lt;/div&gt;
+  &lt;div class="cell wide"&gt;4 (spans 2 columns)&lt;/div&gt;
+  &lt;div class="cell"&gt;5&lt;/div&gt;
+  &lt;div class="cell"&gt;6&lt;/div&gt;
+  &lt;div class="cell"&gt;7&lt;/div&gt;
+&lt;/div&gt;</textarea>
+</article>
+<article class="topic" id="responsive"><h3>Responsive web design</h3>
+<p>Responsive design makes one page work well on phones, tablets, and desktops. The main ideas are: add the viewport meta tag, use flexible units (<code>%</code>, <code>rem</code>, <code>fr</code>) instead of fixed pixels, let images shrink with <code>max-width: 100%</code>, and use layouts that wrap, such as flexbox with <code>flex-wrap</code> or grid with <code>auto-fit</code>.</p>
+<ul class="notes"><li>Use the Full, Tablet, and Phone buttons under the code to resize the result and watch the cards rearrange.</li></ul>
+<textarea class="live-src" data-height="330" data-title="Responsive design" data-resizable>&lt;style&gt;
+  * { box-sizing: border-box; }
+  .cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .card { background: #e6eefa; border-radius: 8px; padding: 12px; }
+  img { max-width: 100%; height: auto; border-radius: 6px; }
+  h2 { font-size: clamp(1.2rem, 4vw, 2rem); }
+&lt;/style&gt;
+&lt;h2&gt;Responsive cards&lt;/h2&gt;
+&lt;div class="cards"&gt;
+  &lt;div class="card"&gt;&lt;img src="media/sample.svg" alt="Mountains"&gt;&lt;p&gt;Card one&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;img src="media/sample.svg" alt="Mountains"&gt;&lt;p&gt;Card two&lt;/p&gt;&lt;/div&gt;
+  &lt;div class="card"&gt;&lt;img src="media/sample.svg" alt="Mountains"&gt;&lt;p&gt;Card three&lt;/p&gt;&lt;/div&gt;
+&lt;/div&gt;</textarea>
+<div class="static-code"><p class="cap">Add this line in the head of every page so phones use the real screen width:</p><pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre></div>
+</article>
+<article class="topic" id="media-queries"><h3>Media queries</h3>
+<p>A media query applies CSS only when a condition is true, usually a screen width. <code>@media (max-width: 600px) { ... }</code> runs its rules on screens 600 pixels wide or narrower. Developers use these breakpoints to change layouts for small screens.</p>
+<ul class="notes"><li>Use the Full, Tablet, and Phone buttons under the code. The color and the message change at each breakpoint.</li></ul>
+<textarea class="live-src" data-height="180" data-title="Media queries" data-resizable>&lt;style&gt;
+  body { margin: 0; }
+  .banner { padding: 24px; text-align: center; font-size: 1.2rem; color: white;
+            background: #1f5fbf; }
+  .banner::after { content: "Wide layout (more than 600px)"; }
+
+  @media (max-width: 600px) {
+    .banner { background: #2f9e63; }
+    .banner::after { content: "Tablet layout (600px or less)"; }
+  }
+  @media (max-width: 400px) {
+    .banner { background: #c0392b; }
+    .banner::after { content: "Phone layout (400px or less)"; }
+  }
+&lt;/style&gt;
+&lt;div class="banner"&gt;&lt;/div&gt;
+&lt;p style="padding: 0 12px"&gt;Resize the result with the buttons below the code.&lt;/p&gt;</textarea>
+</article>
+</section>
+<div class="pager"><a href="html-fundamentals.html">Previous: HTML Fundamentals</a><a href="js-fundamentals.html">Next: JavaScript Fundamentals</a></div>
+</main>
+<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+<script src="live.js"></script>
+</body>
+</html>
