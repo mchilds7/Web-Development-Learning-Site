@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Web Development Chatbot | Learn Web Dev</title>
+<meta name="description" content="Chat with CodeBuddy, a web development tutor chatbot that explains HTML, CSS, and JavaScript, checks your code for errors, and chats about anything in AI mode.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a>
+<nav aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="introduction.html">Introduction to Program Development</a></li>
+<li><a href="ipo.html">Input, Process, and Output</a></li>
+<li><a href="editor.html">Code Editor</a></li>
+<li><a href="html-fundamentals.html">HTML</a></li>
+<li><a href="css-fundamentals.html">CSS</a></li>
+<li><a href="js-fundamentals.html">JavaScript</a></li>
+<li><a href="exercises.html">Exercises</a></li>
+<li><a href="flowcharts.html">Flowcharts</a></li>
+<li><a href="videos.html">Videos</a></li>
+<li><a href="quiz.html">Quiz</a></li>
+<li><a href="chatbot.html" aria-current="page">Chatbot</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<section class="hero">
+<h1>AI Web Development Chatbot</h1>
+<p>Meet <strong>CodeBuddy</strong>. Ask it to explain HTML, CSS, or JavaScript, paste code to find and fix errors, get a step-by-step project walkthrough, or just chat.</p>
+<ul class="toc" aria-label="On this page">
+<li><a href="#chat">Chat</a></li><li><a href="#modes">The three modes</a></li><li><a href="#tests">Test results</a></li><li><a href="#safety">Privacy and API keys</a></li>
+</ul>
+</section>
+
+<section id="chat" aria-labelledby="chat-h">
+<h2 id="chat-h">Chat with CodeBuddy</h2>
+<div class="cb-layout">
+<div class="cb-chat">
+<div class="cb-head">
+<div><label for="cb-mode">Mode</label>
+<select id="cb-mode">
+<option value="local">Built-in tutor (instant, works offline)</option>
+<option value="ondevice">On-device AI (talks about anything)</option>
+<option value="cloud">Cloud AI</option>
+</select></div>
+<button type="button" id="cb-clear">Clear chat</button>
+</div>
+<p class="cb-status" id="cb-status" role="status"></p>
+<div class="cb-model-row" id="cb-model-row" hidden>
+<label for="cb-model" class="sr-only">AI model</label>
+<select id="cb-model"></select>
+<button type="button" id="cb-load">Download and start</button>
+<div class="cb-bar" id="cb-progress" hidden><div id="cb-progress-fill"></div></div>
+</div>
+<div class="cb-log" id="cb-log" role="log" aria-live="polite" aria-label="Chat messages"></div>
+<div class="cb-chips" id="cb-chips" aria-label="Suggested questions"></div>
+<form class="cb-form" id="cb-form">
+<label for="cb-input" class="sr-only">Type your message</label>
+<textarea id="cb-input" rows="1" placeholder="Ask a question or paste your code. Enter sends, Shift+Enter adds a new line." autocomplete="off"></textarea>
+<button type="submit" id="cb-send">Send</button>
+</form>
+</div>
+<aside class="cb-side" aria-label="Things to ask">
+<div class="card"><h3>Try asking about</h3>
+<div class="cb-ask"><button type="button" data-ask="What is the structure of an HTML document?">HTML structure and elements</button><button type="button" data-ask="How do CSS selectors work?">CSS selectors and styling</button><button type="button" data-ask="How do I make a website responsive?">Responsive web design</button><button type="button" data-ask="What are the basic syntax rules of JavaScript?">JavaScript syntax</button><button type="button" data-ask="What is the difference between let and const?">Variables and data types</button><button type="button" data-ask="How does a for loop work?">Conditionals and loops</button><button type="button" data-ask="How do functions work in JavaScript?">JavaScript functions</button><button type="button" data-ask="How do I add a click event to a button?">DOM and events</button><button type="button" data-ask="if (x = 5) {&#10;  consol.log(&quot;five&quot;);&#10;}">Fix an error</button><button type="button" data-ask="Walk me through building a to-do list">Project walkthrough</button></div></div>
+<div class="card"><h3>Chat tips</h3>
+<ul class="notes"><li>Paste HTML, CSS, or JavaScript and I will look for mistakes and show a fixed version.</li><li>After an answer, try <em>Show an example</em>, <em>Common mistakes</em>, or <em>I don't understand</em>.</li><li>Say hello, ask for a joke, quick math, or the time. For deeper conversation about any topic, switch to On-device AI.</li></ul></div>
+</aside>
+</div>
+</section>
+
+<section id="modes" aria-labelledby="modes-h">
+<h2 id="modes-h">The three modes</h2>
+<div class="grid">
+<article class="card"><h3>Built-in tutor</h3><p>Runs entirely in your browser and answers instantly. It has a knowledge base covering HTML, CSS, JavaScript, the DOM, events, debugging, and project walkthroughs. It also checks pasted code for common errors, remembers the topic you are on for follow-up questions, and handles everyday chat such as greetings, jokes, quick math, and the time. It does not know about topics outside its knowledge base, and it will say so.</p></article>
+<article class="card"><h3>On-device AI</h3><p>Downloads a language model once and runs it in your browser using WebGPU. It can discuss <strong>any topic</strong>, with no account, no API key, and no data sent to a server. It needs a recent desktop Chrome or Edge, and the first start takes a while because the model is large. Answers from small models can be wrong, so check important facts.</p></article>
+<article class="card"><h3>Cloud AI</h3><p>Sends your conversation to a hosted AI model through a small proxy that you deploy (see <code>worker/SETUP.md</code>). The proxy keeps the API key secret on the server. This mode stays disabled until the site owner adds the proxy address in <code>chatbot-config.js</code>.</p></article>
+</div>
+</section>
+
+<section id="tests" aria-labelledby="tests-h">
+<h2 id="tests-h">Testing the chatbot</h2>
+<p>This test sends ten questions to the built-in tutor: seven web development concept questions, one piece of buggy code, one project request, and one casual greeting. For each one it checks that the bot picked the right topic and that its answer contains the key ideas. Select the button to run the tests, then open any answer to read the full response.</p>
+<p><button type="button" class="btn" id="cb-run-tests">Run the 10 test questions</button></p>
+<div id="cb-test-results" aria-live="polite"></div>
+</section>
+
+<section id="safety" aria-labelledby="safety-h">
+<h2 id="safety-h">Privacy and API keys</h2>
+<ul class="notes">
+<li>No API key appears anywhere in this website's code. <code>chatbot-config.js</code> holds only a proxy address.</li>
+<li>In Built-in and On-device modes, your messages never leave your browser.</li>
+<li>In Cloud mode, your messages go to the proxy and then to the AI provider. Do not type private information such as passwords.</li>
+<li>Like any AI, the chatbot can make mistakes. Use the lessons and exercises on this site to confirm what you learn.</li>
+</ul>
+</section>
+
+<div class="pager"><a href="quiz.html">Previous: Quiz</a><a href="index.html">Back to home</a></div>
+</main>
+<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+<script src="chatbot-config.js"></script>
+<script src="chatbot-engine.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>
