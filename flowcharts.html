@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowchart and Algorithm Visualization | Learn Web Dev</title>
+<meta name="description" content="Learn flowchart symbols and follow an even or odd flowchart step by step alongside the matching JavaScript code.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="in">
+<a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a>
+<nav aria-label="Main"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="introduction.html">Introduction to Program Development</a></li>
+<li><a href="ipo.html">Input, Process, and Output</a></li>
+<li><a href="editor.html">Code Editor</a></li>
+<li><a href="html-fundamentals.html">HTML</a></li>
+<li><a href="css-fundamentals.html">CSS</a></li>
+<li><a href="js-fundamentals.html">JavaScript</a></li>
+<li><a href="exercises.html">Exercises</a></li>
+<li><a href="flowcharts.html" aria-current="page">Flowcharts</a></li>
+<li><a href="videos.html">Videos</a></li>
+</ul></nav>
+</div></header>
+<main id="main">
+<section class="hero">
+<h1>Flowchart and Algorithm Visualization</h1>
+<p>A flowchart is a picture of an algorithm. Each shape stands for one kind of step, and arrows show the order. In this lesson you will read a flowchart, match it to JavaScript code, and follow the program one step at a time.</p>
+<ul class="toc" aria-label="On this page">
+<li><a href="#problem">The problem</a></li>
+<li><a href="#symbols">Flowchart symbols</a></li>
+<li><a href="#evenodd">Even or odd flowchart</a></li>
+<li><a href="#mapping">Flowchart and code</a></li>
+<li><a href="#grade">Bonus: grade calculator</a></li>
+</ul>
+</section>
+
+<section id="problem" aria-labelledby="problem-h">
+<h2 id="problem-h">The problem: is a number even or odd?</h2>
+<p>An even number can be divided by 2 with nothing left over. An odd number leaves a remainder of 1 (or -1 for negative numbers). In JavaScript, the remainder operator <code>%</code> finds the leftover, so <code>number % 2 === 0</code> is true for even numbers.</p>
+<p>The algorithm in plain steps:</p>
+<ol class="steps-list">
+<li>Start.</li>
+<li>Input a number.</li>
+<li>Check whether the number is divisible by 2.</li>
+<li>If the condition is true, display &ldquo;Even&rdquo;.</li>
+<li>If the condition is false, display &ldquo;Odd&rdquo;.</li>
+<li>End.</li>
+</ol>
+</section>
+
+<section id="symbols" aria-labelledby="symbols-h">
+<h2 id="symbols-h">Flowchart symbols and their purpose</h2>
+<p>Each kind of step has its own shape and color, so you can recognize it at a glance. The shape also differs, so the chart does not depend on color alone.</p>
+<div class="table-wrap"><table class="sym-table">
+<thead><tr><th scope="col">Symbol</th><th scope="col">Name</th><th scope="col">Used for</th><th scope="col">Purpose</th><th scope="col">In JavaScript</th></tr></thead>
+<tbody><tr><td><svg width="84" height="40" viewBox="0 0 84 40" aria-hidden="true"><rect class="s" x="4" y="6" width="76" height="28" rx="14" stroke="var(--c-term)"/><text x="42" y="25" text-anchor="middle">Start</text></svg></td><th scope="row">Terminator (rounded rectangle)</th><td>Start / End</td><td>Shows where the program begins and ends. Every flowchart has one Start and at least one End.</td><td>The first and last lines the program runs. In the example: <code>// START</code> and <code>// END</code>.</td></tr><tr><td><svg width="84" height="40" viewBox="0 0 84 40" aria-hidden="true"><polygon class="s" points="18,6 80,6 66,34 4,34" stroke="var(--c-io)"/><text x="42" y="25" text-anchor="middle">Input</text></svg></td><th scope="row">Input / Output (parallelogram)</th><td>Input a number; Display Even; Display Odd</td><td>Shows data coming into the program (input) or results going out (output).</td><td><code>prompt()</code> and <code>Number()</code> for input; <code>console.log()</code> or <code>alert()</code> for output.</td></tr><tr><td><svg width="84" height="40" viewBox="0 0 84 40" aria-hidden="true"><rect class="s" x="4" y="6" width="76" height="28" stroke="var(--c-proc)"/><text x="42" y="25" text-anchor="middle">Process</text></svg></td><th scope="row">Process (rectangle)</th><td>Calculate, assign, or change a value</td><td>Shows an action such as a calculation or storing a value. The two flowcharts below do not need one, but most programs do.</td><td>A statement such as <code>let total = a + b;</code>.</td></tr><tr><td><svg width="84" height="48" viewBox="0 0 84 48" aria-hidden="true"><polygon class="s" points="42,3 80,24 42,45 4,24" stroke="var(--c-dec)"/><text x="42" y="28" text-anchor="middle">Yes/No?</text></svg></td><th scope="row">Decision (diamond)</th><td>number % 2 === 0?</td><td>Asks a yes/no (true/false) question. It has one way in and two ways out, each labeled.</td><td>An <code>if</code> / <code>else if</code> / <code>else</code> statement, or the condition of a loop.</td></tr><tr><td><svg width="84" height="40" viewBox="0 0 84 40" aria-hidden="true"><line x1="6" y1="20" x2="68" y2="20" stroke="var(--ink-soft)" stroke-width="3"/><polygon points="66,12 80,20 66,28" fill="var(--ink-soft)"/></svg></td><th scope="row">Flow line (arrow)</th><td>Arrows between shapes</td><td>Shows the direction and order in which the steps happen.</td><td>The order of statements from top to bottom, and which branch of an <code>if</code> runs.</td></tr></tbody></table></div>
+</section>
+
+<section id="evenodd" aria-labelledby="evenodd-h">
+<h2 id="evenodd-h">Even or odd: follow the execution</h2>
+<ol class="steps-list">
+<li>Type a whole number (or choose one of the quick examples) and select <strong>Start</strong>.</li>
+<li>Select <strong>Next step</strong> to move through the program one step at a time, or <strong>Auto-play</strong> to watch it run. <strong>Previous step</strong> goes back.</li>
+<li>Watch the current shape in the flowchart (thick outline), the highlighted line of code, the variable values, and the program output.</li>
+<li>Shapes and arrows already used turn green. You can also select any shape to see what it means and which line of code it matches.</li>
+</ol>
+<div class="fc-widget" data-chart="evenodd"></div>
+<noscript><p class="err">This interactive flowchart needs JavaScript. The mapping table below describes every step in text.</p></noscript>
+</section>
+
+<section id="mapping" aria-labelledby="mapping-h">
+<h2 id="mapping-h">How the flowchart matches the JavaScript code</h2>
+<p>Every shape corresponds to one or more lines of code. Reading the flowchart from top to bottom is the same as reading the program from top to bottom, except that the decision sends the flow down one of two paths.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Flowchart shape</th><th scope="col">Symbol type</th><th scope="col">JavaScript</th><th scope="col">What happens</th></tr></thead>
+<tbody>
+<tr><th scope="row">Start</th><td>Terminator</td><td><code>// START</code></td><td>The program begins.</td></tr>
+<tr><th scope="row">Input number</th><td>Input/Output</td><td><code>let number = Number(prompt("Enter a number:"));</code></td><td>Reads the user's text and stores it as a number in <code>number</code>.</td></tr>
+<tr><th scope="row">number % 2 === 0?</th><td>Decision</td><td><code>if (number % 2 === 0) {</code></td><td>Calculates the remainder and tests whether it equals 0.</td></tr>
+<tr><th scope="row">Display &ldquo;Even&rdquo; (Yes)</th><td>Input/Output</td><td><code>console.log("Even");</code></td><td>Runs only when the condition is true.</td></tr>
+<tr><th scope="row">Display &ldquo;Odd&rdquo; (No)</th><td>Input/Output</td><td><code>} else { console.log("Odd"); }</code></td><td>Runs only when the condition is false.</td></tr>
+<tr><th scope="row">End</th><td>Terminator</td><td><code>// END</code></td><td>Both paths join and the program finishes.</td></tr>
+</tbody></table></div>
+<p>Here is the complete program. It is the same code shown in the stepper above.</p>
+<pre><code>let number = Number(prompt("Enter a number:"));
+
+if (number % 2 === 0) {
+  console.log("Even");
+} else {
+  console.log("Odd");
+}</code></pre>
+<p>Sample inputs and outputs:</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Input</th><th scope="col">number % 2</th><th scope="col">Condition</th><th scope="col">Output</th></tr></thead>
+<tbody>
+<tr><td>7</td><td>1</td><td>false</td><td>Odd</td></tr>
+<tr><td>10</td><td>0</td><td>true</td><td>Even</td></tr>
+<tr><td>0</td><td>0</td><td>true</td><td>Even</td></tr>
+<tr><td>-3</td><td>-1</td><td>false</td><td>Odd</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="grade" aria-labelledby="grade-h">
+<h2 id="grade-h">Bonus: student grade calculator flowchart</h2>
+<p>This longer flowchart uses the same symbols with more decisions. The program first checks whether the score is valid, then checks grades from highest to lowest. Because of the order, each check only runs when the earlier ones were false, which is why a score of 85 passes the &ldquo;90 or above?&rdquo; decision as No and the &ldquo;80 or above?&rdquo; decision as Yes.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">Score</th><th scope="col">Grade</th></tr></thead>
+<tbody>
+<tr><td>90 to 100</td><td>A</td></tr><tr><td>80 to 89</td><td>B</td></tr><tr><td>70 to 79</td><td>C</td></tr><tr><td>60 to 69</td><td>D</td></tr><tr><td>0 to 59</td><td>F</td></tr><tr><td>Below 0 or above 100</td><td>Invalid score</td></tr>
+</tbody></table></div>
+<p>Enter a score (or choose an example) and step through the program, the same way as before.</p>
+<div class="fc-widget" data-chart="grade"></div>
+</section>
+
+<div class="pager"><a href="exercises.html">Previous: Programming Exercises</a><a href="videos.html">Next: Videos</a></div>
+</main>
+<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+<script src="flowcharts.js"></script>
+</body>
+</html>

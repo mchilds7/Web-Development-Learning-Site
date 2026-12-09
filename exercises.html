@@ -25,6 +25,8 @@
 <li><a href="css-fundamentals.html">CSS</a></li>
 <li><a href="js-fundamentals.html">JavaScript</a></li>
 <li><a href="exercises.html" aria-current="page">Exercises</a></li>
+<li><a href="flowcharts.html">Flowcharts</a></li>
+<li><a href="videos.html">Videos</a></li>
 </ul></nav>
 </div></header>
 <main id="main">
@@ -630,7 +632,7 @@ test("Done marks a task completed, and clicking again undoes it", function(){ ad
 test("Delete removes only that task", function(){ add("Delete me"); add("Keep me"); var all=items(); var del=all[all.length-2]; var b=all.length; del.querySelector(".delete-btn").click(); var a=items(); assert(a.length===b-1,"Delete should remove exactly one item."); assert(!/Delete me/.test(a.map(function(x){return x.textContent}).join("|")),"The deleted task is still in the list."); assert(/Keep me/.test(a[a.length-1].textContent),"The other task should stay."); });</textarea>
 </section>
 
-<div class="pager"><a href="js-fundamentals.html">Previous: JavaScript Fundamentals</a><a href="index.html">Back to home</a></div>
+<div class="pager"><a href="js-fundamentals.html">Previous: JavaScript Fundamentals</a><a href="flowcharts.html">Next: Flowcharts</a></div>
 </main>
 <footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
 <script src="exercises.js"></script>
