@@ -11,16 +11,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("has-js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="in">
 <a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a>
-<nav aria-label="Main"><ul>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav aria-label="Main" id="site-nav"><ul>
 <li><a href="index.html" aria-current="page">Home</a></li>
-<li><a href="introduction.html">Introduction to Program Development</a></li>
-<li><a href="ipo.html">Input, Process, and Output</a></li>
-<li><a href="editor.html">Code Editor</a></li>
+<li><a href="introduction.html">Intro</a></li>
+<li><a href="ipo.html">IPO</a></li>
+<li><a href="editor.html">Editor</a></li>
 <li><a href="html-fundamentals.html">HTML</a></li>
 <li><a href="css-fundamentals.html">CSS</a></li>
 <li><a href="js-fundamentals.html">JavaScript</a></li>
@@ -34,26 +36,43 @@
 <main id="main">
 <section class="hero">
 <h1>Learn to build websites with HTML, CSS, and JavaScript.</h1>
-<p>This site teaches web development at your own pace. Start with how programs are planned and built, then move on to the languages that power every web page.</p>
-<p><a class="btn" href="introduction.html">Start with the introduction</a></p>
+<p>An interactive course where you read short lessons, edit real code, solve exercises, test yourself, and ask an AI tutor for help. Everything runs right in your browser.</p>
+<div class="hero-cta"><a class="btn" href="introduction.html">Start learning</a><a class="btn alt" href="editor.html">Try the code editor</a></div>
+<div class="progress" id="progress"><p class="progress-text">0 of 11 lessons opened (0%)</p><div class="progress-bar" role="progressbar" aria-label="Lessons opened" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><div class="progress-fill"></div></div><button type="button" class="progress-reset">Reset my progress</button></div>
 </section>
-<section aria-labelledby="path">
-<h2 id="path">Your learning path</h2>
+<section aria-labelledby="pillars-h">
+<h2 id="pillars-h">Three languages, three jobs</h2>
+<div class="pillars">
+<article class="card"><h3>HTML defines the structure</h3><p>Headings, paragraphs, images, links, and forms give a page its content and meaning.</p></article>
+<article class="card"><h3>CSS controls the appearance</h3><p>Colors, fonts, spacing, and layouts make a page look good on every screen size.</p></article>
+<article class="card"><h3>JavaScript adds functionality</h3><p>Calculators, quizzes, and to-do lists come alive when code responds to what users do.</p></article>
+</div>
+</section>
+<section aria-labelledby="g-22"><h2 id="g-22">Learn the ideas</h2>
 <div class="grid">
-<article class="card"><span class="tag">Available now</span><h3>Introduction to Program Development</h3><p>Learn what programs, programming languages, and web development are, and walk through the seven stages of the program development life cycle.</p><p><a href="introduction.html">Open this lesson</a></p></article>
-<article class="card"><span class="tag">Available now</span><h3>Input, Process, and Output (IPO)</h3><p>See how every program takes in data, works with it, and shows a result. Try a greeting program, a calculator, a grade calculator, and a shopping total.</p><p><a href="ipo.html">Open this lesson</a></p></article>
-<article class="card"><span class="tag">Available now</span><h3>Interactive Code Editor</h3><p>Write and run HTML, CSS, and JavaScript with a live preview. Start from a personal page, a responsive layout, or a working calculator.</p><p><a href="editor.html">Open the editor</a></p></article>
-<article class="card"><span class="tag">Available now</span><h3>HTML Fundamentals</h3><p>Document structure, headings, links, images, lists, tables, forms, buttons, multimedia, semantic elements, and containers, each with a live example.</p><p><a href="html-fundamentals.html">Open this lesson</a></p></article>
-<article class="card"><span class="tag">Available now</span><h3>CSS Fundamentals</h3><p>Selectors, colors, fonts, spacing, borders, the box model, Flexbox, Grid, responsive design, and media queries.</p><p><a href="css-fundamentals.html">Open this lesson</a></p></article>
-<article class="card"><span class="tag">Available now</span><h3>JavaScript Fundamentals</h3><p>Variables, data types, operators, conditionals, loops, functions, arrays, objects, the DOM, events, and user input and output.</p><p><a href="js-fundamentals.html">Open this lesson</a></p></article>
-<article class="card"><span class="tag">Available now</span><h3>Programming Exercises</h3><p>Solve five coding problems: a personal page, CSS styling, a calculator, a grade calculator, and a to-do list. Run your code and check it with automatic tests.</p><p><a href="exercises.html">Open this lesson</a></p></article>
-<article class="card"><span class="tag">Available now</span><h3>Flowchart and Algorithm Visualization</h3><p>Learn flowchart symbols and follow an even or odd flowchart step by step, matched line by line to JavaScript. Includes a grade calculator flowchart.</p><p><a href="flowcharts.html">Open this lesson</a></p></article>
-<article class="card"><span class="tag">Available now</span><h3>Web Development Video Center</h3><p>Watch six free video lessons on HTML, CSS, responsive design, JavaScript, the DOM, and events, each with a What I Learned summary.</p><p><a href="videos.html">Open this lesson</a></p></article>
-<article class="card"><span class="tag">Available now</span><h3>Web Development Quiz</h3><p>Test yourself with 15 multiple-choice questions on program development, HTML, CSS, and JavaScript. Get instant feedback, explanations, and a score.</p><p><a href="quiz.html">Take the quiz</a></p></article>
-<article class="card"><span class="tag">Available now</span><h3>AI Web Development Chatbot</h3><p>Chat with CodeBuddy: get explanations of HTML, CSS, and JavaScript, find errors in your code, and follow step-by-step project guides.</p><p><a href="chatbot.html">Open the chatbot</a></p></article>
+<article class="card" data-lesson="introduction.html"><h3>1. Introduction to Program Development</h3><p>What a program is, how web development works, and the seven stages of the program development life cycle, with a diagram.</p><p><a href="introduction.html">Open lesson</a></p></article>
+<article class="card" data-lesson="ipo.html"><h3>2. Input, Process, and Output</h3><p>Understand the three steps every program follows, and try a greeting, calculator, grade, and shopping example.</p><p><a href="ipo.html">Open lesson</a></p></article>
+<article class="card" data-lesson="html-fundamentals.html"><h3>3. HTML Fundamentals</h3><p>Structure: headings, links, images, lists, tables, forms, multimedia, and semantic elements, each with live code.</p><p><a href="html-fundamentals.html">Open lesson</a></p></article>
+<article class="card" data-lesson="css-fundamentals.html"><h3>4. CSS Fundamentals</h3><p>Appearance: selectors, colors, fonts, the box model, Flexbox, Grid, and responsive design.</p><p><a href="css-fundamentals.html">Open lesson</a></p></article>
+<article class="card" data-lesson="js-fundamentals.html"><h3>5. JavaScript Fundamentals</h3><p>Functionality: variables, operators, conditionals, loops, functions, the DOM, and events.</p><p><a href="js-fundamentals.html">Open lesson</a></p></article>
+</div>
+</section>
+<section aria-labelledby="g-777"><h2 id="g-777">Experiment and practice</h2>
+<div class="grid">
+<article class="card" data-lesson="editor.html"><h3>Code Editor</h3><p>Write HTML, CSS, and JavaScript and see the result instantly in a live preview.</p><p><a href="editor.html">Open lesson</a></p></article>
+<article class="card" data-lesson="exercises.html"><h3>Programming Exercises</h3><p>Solve five coding problems and check your solutions with automatic tests.</p><p><a href="exercises.html">Open lesson</a></p></article>
+<article class="card" data-lesson="flowcharts.html"><h3>Flowcharts and Algorithms</h3><p>Follow an even or odd flowchart step by step next to the JavaScript code that matches it.</p><p><a href="flowcharts.html">Open lesson</a></p></article>
+</div>
+</section>
+<section aria-labelledby="g-16"><h2 id="g-16">Watch, test, and ask</h2>
+<div class="grid">
+<article class="card" data-lesson="videos.html"><h3>Video Center</h3><p>Watch embedded lessons from experienced teachers, with a What I Learned summary for each.</p><p><a href="videos.html">Open lesson</a></p></article>
+<article class="card" data-lesson="quiz.html"><h3>Knowledge Quiz</h3><p>Answer 15 multiple-choice questions and get instant feedback and explanations.</p><p><a href="quiz.html">Open lesson</a></p></article>
+<article class="card" data-lesson="chatbot.html"><h3>AI Chatbot</h3><p>Ask CodeBuddy to explain a concept, find errors in your code, or guide you through a project.</p><p><a href="chatbot.html">Open lesson</a></p></article>
 </div>
 </section>
 </main>
 <footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+<script src="site.js"></script>
 </body>
 </html>

@@ -11,16 +11,18 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("has-js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="in">
 <a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a>
-<nav aria-label="Main"><ul>
+<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+<nav aria-label="Main" id="site-nav"><ul>
 <li><a href="index.html">Home</a></li>
-<li><a href="introduction.html">Introduction to Program Development</a></li>
-<li><a href="ipo.html">Input, Process, and Output</a></li>
-<li><a href="editor.html">Code Editor</a></li>
+<li><a href="introduction.html">Intro</a></li>
+<li><a href="ipo.html">IPO</a></li>
+<li><a href="editor.html">Editor</a></li>
 <li><a href="html-fundamentals.html">HTML</a></li>
 <li><a href="css-fundamentals.html" aria-current="page">CSS</a></li>
 <li><a href="js-fundamentals.html">JavaScript</a></li>
@@ -28,6 +30,7 @@
 <li><a href="flowcharts.html">Flowcharts</a></li>
 <li><a href="videos.html">Videos</a></li>
 <li><a href="quiz.html">Quiz</a></li>
+<li><a href="chatbot.html">Chatbot</a></li>
 </ul></nav>
 </div></header>
 <main id="main">
@@ -242,5 +245,6 @@
 </main>
 <footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
 <script src="live.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
