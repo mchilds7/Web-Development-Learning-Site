@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="theme-color" content="#0a0b0f">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Input, Process, and Output (IPO) | Learn Web Dev</title>
 <meta name="description" content="Learn the Input, Process, Output model with a JavaScript greeting program and interactive calculator, grade, and shopping examples.">
@@ -36,6 +37,7 @@
 
 <main id="main">
 <section class="hero">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Input, Process, and Output</span></nav>
 <h1>Input, Process, and Output (IPO)</h1>
 <p>Every program, from a tiny greeting to a banking app, works in three steps: it takes in data, does something with it, and shows a result. This lesson uses one short JavaScript program to explain each step, then lets you try it yourself.</p>
 <ul class="toc" aria-label="On this page">
@@ -204,7 +206,17 @@ alert("Total: $" + total.toFixed(2));</code></pre>
 </section>
 </main>
 
-<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+<footer class="site-footer">
+<div class="foot-in">
+<div class="foot-brand"><a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a><p>An interactive course in HTML, CSS, and JavaScript. Learn, experiment, practice, and test yourself.</p></div>
+<nav class="foot-cols" aria-label="Footer">
+<div><p class="foot-h">Learn</p><ul><li><a href="introduction.html">Introduction</a></li><li><a href="ipo.html">Input, Process, Output</a></li><li><a href="html-fundamentals.html">HTML</a></li><li><a href="css-fundamentals.html">CSS</a></li><li><a href="js-fundamentals.html">JavaScript</a></li></ul></div>
+<div><p class="foot-h">Practice</p><ul><li><a href="editor.html">Code Editor</a></li><li><a href="exercises.html">Exercises</a></li><li><a href="flowcharts.html">Flowcharts</a></li></ul></div>
+<div><p class="foot-h">Watch, test, ask</p><ul><li><a href="videos.html">Videos</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="chatbot.html">AI Chatbot</a></li></ul></div>
+</nav>
+</div>
+<p class="foot-credit">Built with HTML for structure, CSS for appearance, and JavaScript for interactivity. Videos belong to their creators and are streamed from YouTube.</p>
+</footer>
 
 <script>
 // Helpers: build result rows using textContent so typed input is never run as HTML.

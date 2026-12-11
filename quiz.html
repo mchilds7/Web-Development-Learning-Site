@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="theme-color" content="#0a0b0f">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Web Development Quiz | Learn Web Dev</title>
 <meta name="description" content="Test your knowledge of program development, HTML, CSS, and JavaScript with a 15-question interactive quiz that gives instant feedback and explanations.">
@@ -35,6 +36,7 @@
 </div></header>
 <main id="main">
 <section class="hero">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Quiz</span></nav>
 <h1>Web Development Quiz</h1>
 <p>Check what you have learned. Answer 15 multiple-choice questions and get instant feedback, an explanation for every answer, and an automatic score.</p>
 </section>
@@ -42,7 +44,7 @@
 <h2 id="about-h">About this quiz</h2>
 <p>Each question has four choices and only one correct answer. After you choose, the quiz shows whether you were right and explains why. At the end you see your score and can restart to try again. The order of the choices changes each time you restart.</p>
 <p>Topics covered:</p>
-<ul class="notes"><li>Program development stages</li><li>HTML document structure</li><li>HTML elements and attributes</li><li>CSS selectors and properties</li><li>CSS box model</li><li>Responsive web design</li><li>JavaScript variables and data types</li><li>Arithmetic and logical operators</li><li>Conditional statements</li><li>Loops and functions</li><li>DOM manipulation</li><li>JavaScript events</li></ul>
+<ul class="notes cols-2"><li>Program development stages</li><li>HTML document structure</li><li>HTML elements and attributes</li><li>CSS selectors and properties</li><li>CSS box model</li><li>Responsive web design</li><li>JavaScript variables and data types</li><li>Arithmetic and logical operators</li><li>Conditional statements</li><li>Loops and functions</li><li>DOM manipulation</li><li>JavaScript events</li></ul>
 </section>
 <section aria-labelledby="quiz-h">
 <h2 id="quiz-h">Take the quiz</h2>
@@ -50,7 +52,17 @@
 </section>
 <div class="pager"><a href="videos.html">Previous: Video Center</a><a href="chatbot.html">Next: Chatbot</a></div>
 </main>
-<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+<footer class="site-footer">
+<div class="foot-in">
+<div class="foot-brand"><a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a><p>An interactive course in HTML, CSS, and JavaScript. Learn, experiment, practice, and test yourself.</p></div>
+<nav class="foot-cols" aria-label="Footer">
+<div><p class="foot-h">Learn</p><ul><li><a href="introduction.html">Introduction</a></li><li><a href="ipo.html">Input, Process, Output</a></li><li><a href="html-fundamentals.html">HTML</a></li><li><a href="css-fundamentals.html">CSS</a></li><li><a href="js-fundamentals.html">JavaScript</a></li></ul></div>
+<div><p class="foot-h">Practice</p><ul><li><a href="editor.html">Code Editor</a></li><li><a href="exercises.html">Exercises</a></li><li><a href="flowcharts.html">Flowcharts</a></li></ul></div>
+<div><p class="foot-h">Watch, test, ask</p><ul><li><a href="videos.html">Videos</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="chatbot.html">AI Chatbot</a></li></ul></div>
+</nav>
+</div>
+<p class="foot-credit">Built with HTML for structure, CSS for appearance, and JavaScript for interactivity. Videos belong to their creators and are streamed from YouTube.</p>
+</footer>
 <script src="quiz.js"></script>
 <script src="site.js"></script>
 </body>

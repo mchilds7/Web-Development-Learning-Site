@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="theme-color" content="#0a0b0f">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flowchart and Algorithm Visualization | Learn Web Dev</title>
 <meta name="description" content="Learn flowchart symbols and follow an even or odd flowchart step by step alongside the matching JavaScript code.">
@@ -35,6 +36,7 @@
 </div></header>
 <main id="main">
 <section class="hero">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Flowcharts and Algorithms</span></nav>
 <h1>Flowchart and Algorithm Visualization</h1>
 <p>A flowchart is a picture of an algorithm. Each shape stands for one kind of step, and arrows show the order. In this lesson you will read a flowchart, match it to JavaScript code, and follow the program one step at a time.</p>
 <ul class="toc" aria-label="On this page">
@@ -126,7 +128,17 @@ if (number % 2 === 0) {
 
 <div class="pager"><a href="exercises.html">Previous: Programming Exercises</a><a href="videos.html">Next: Videos</a></div>
 </main>
-<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+<footer class="site-footer">
+<div class="foot-in">
+<div class="foot-brand"><a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a><p>An interactive course in HTML, CSS, and JavaScript. Learn, experiment, practice, and test yourself.</p></div>
+<nav class="foot-cols" aria-label="Footer">
+<div><p class="foot-h">Learn</p><ul><li><a href="introduction.html">Introduction</a></li><li><a href="ipo.html">Input, Process, Output</a></li><li><a href="html-fundamentals.html">HTML</a></li><li><a href="css-fundamentals.html">CSS</a></li><li><a href="js-fundamentals.html">JavaScript</a></li></ul></div>
+<div><p class="foot-h">Practice</p><ul><li><a href="editor.html">Code Editor</a></li><li><a href="exercises.html">Exercises</a></li><li><a href="flowcharts.html">Flowcharts</a></li></ul></div>
+<div><p class="foot-h">Watch, test, ask</p><ul><li><a href="videos.html">Videos</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="chatbot.html">AI Chatbot</a></li></ul></div>
+</nav>
+</div>
+<p class="foot-credit">Built with HTML for structure, CSS for appearance, and JavaScript for interactivity. Videos belong to their creators and are streamed from YouTube.</p>
+</footer>
 <script src="flowcharts.js"></script>
 <script src="site.js"></script>
 </body>

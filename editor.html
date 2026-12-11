@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="theme-color" content="#0a0b0f">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Interactive Code Editor | Learn Web Dev</title>
 <meta name="description" content="Write, edit, and run HTML, CSS, and JavaScript in your browser and see the live result.">
@@ -36,6 +37,7 @@
 
 <main id="main">
 <section class="hero">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Code Editor</span></nav>
 <h1>Interactive HTML, CSS, and JavaScript Code Editor</h1>
 <p>Write real code and watch it run. Pick an example, change it however you like, and select Run to see the result in the live preview.</p>
 </section>
@@ -98,7 +100,17 @@
 <div class="pager"><a href="ipo.html">Previous: Input, Process, and Output</a><a href="html-fundamentals.html">Next: HTML Fundamentals</a></div>
 </main>
 
-<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+<footer class="site-footer">
+<div class="foot-in">
+<div class="foot-brand"><a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a><p>An interactive course in HTML, CSS, and JavaScript. Learn, experiment, practice, and test yourself.</p></div>
+<nav class="foot-cols" aria-label="Footer">
+<div><p class="foot-h">Learn</p><ul><li><a href="introduction.html">Introduction</a></li><li><a href="ipo.html">Input, Process, Output</a></li><li><a href="html-fundamentals.html">HTML</a></li><li><a href="css-fundamentals.html">CSS</a></li><li><a href="js-fundamentals.html">JavaScript</a></li></ul></div>
+<div><p class="foot-h">Practice</p><ul><li><a href="editor.html">Code Editor</a></li><li><a href="exercises.html">Exercises</a></li><li><a href="flowcharts.html">Flowcharts</a></li></ul></div>
+<div><p class="foot-h">Watch, test, ask</p><ul><li><a href="videos.html">Videos</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="chatbot.html">AI Chatbot</a></li></ul></div>
+</nav>
+</div>
+<p class="foot-credit">Built with HTML for structure, CSS for appearance, and JavaScript for interactivity. Videos belong to their creators and are streamed from YouTube.</p>
+</footer>
 
 <!-- ===== Example 1: Personal introduction page ===== -->
 <script type="text/plain" id="ex-intro-meta">{"title":"1. Personal introduction page","desc":"Build a personal webpage with HTML.","try":"Replace the name and details with your own. Add another list item under My interests. Add a new heading and paragraph. Then try changing the colors in the CSS tab."}</script>

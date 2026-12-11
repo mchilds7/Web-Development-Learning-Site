@@ -41,4 +41,11 @@
     var reset = box.querySelector(".progress-reset");
     if (reset) reset.addEventListener("click", function () { save([]); location.reload(); });
   }
+
+  // Back-to-top button
+  var top = document.createElement("button");
+  top.type = "button"; top.className = "to-top"; top.setAttribute("aria-label", "Back to top"); top.textContent = "\u2191";
+  document.body.appendChild(top);
+  top.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+  window.addEventListener("scroll", function () { top.classList.toggle("show", window.scrollY > 700); }, { passive: true });
 })();

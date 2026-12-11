@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="theme-color" content="#0a0b0f">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Learn Web Dev: HTML, CSS, and JavaScript</title>
 <meta name="description" content="An educational website for learning HTML, CSS, and JavaScript on your own.">
@@ -13,7 +14,7 @@
 <link rel="stylesheet" href="style.css">
 <script>document.documentElement.classList.add("has-js")</script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="topbar"><div class="in">
 <a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a>
@@ -38,6 +39,7 @@
 <h1>Learn to build websites with HTML, CSS, and JavaScript.</h1>
 <p>An interactive course where you read short lessons, edit real code, solve exercises, test yourself, and ask an AI tutor for help. Everything runs right in your browser.</p>
 <div class="hero-cta"><a class="btn" href="introduction.html">Start learning</a><a class="btn alt" href="editor.html">Try the code editor</a></div>
+<ul class="stats" aria-label="Course contents"><li><strong>11</strong> lessons</li><li><strong>5</strong> coding exercises</li><li><strong>15</strong> quiz questions</li><li><strong>6</strong> videos</li><li><strong>1</strong> AI tutor</li></ul>
 <div class="progress" id="progress"><p class="progress-text">0 of 11 lessons opened (0%)</p><div class="progress-bar" role="progressbar" aria-label="Lessons opened" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0"><div class="progress-fill"></div></div><button type="button" class="progress-reset">Reset my progress</button></div>
 </section>
 <section aria-labelledby="pillars-h">
@@ -49,7 +51,8 @@
 </div>
 </section>
 <section aria-labelledby="g-22"><h2 id="g-22">Learn the ideas</h2>
-<div class="grid">
+<p class="group-desc">Work through these in order. Each lesson explains a concept and shows it with working examples.</p>
+<div class="grid g5">
 <article class="card" data-lesson="introduction.html"><h3>1. Introduction to Program Development</h3><p>What a program is, how web development works, and the seven stages of the program development life cycle, with a diagram.</p><p><a href="introduction.html">Open lesson</a></p></article>
 <article class="card" data-lesson="ipo.html"><h3>2. Input, Process, and Output</h3><p>Understand the three steps every program follows, and try a greeting, calculator, grade, and shopping example.</p><p><a href="ipo.html">Open lesson</a></p></article>
 <article class="card" data-lesson="html-fundamentals.html"><h3>3. HTML Fundamentals</h3><p>Structure: headings, links, images, lists, tables, forms, multimedia, and semantic elements, each with live code.</p><p><a href="html-fundamentals.html">Open lesson</a></p></article>
@@ -58,6 +61,7 @@
 </div>
 </section>
 <section aria-labelledby="g-777"><h2 id="g-777">Experiment and practice</h2>
+<p class="group-desc">Learning sticks when you try things. Edit code, solve problems, and watch algorithms run.</p>
 <div class="grid">
 <article class="card" data-lesson="editor.html"><h3>Code Editor</h3><p>Write HTML, CSS, and JavaScript and see the result instantly in a live preview.</p><p><a href="editor.html">Open lesson</a></p></article>
 <article class="card" data-lesson="exercises.html"><h3>Programming Exercises</h3><p>Solve five coding problems and check your solutions with automatic tests.</p><p><a href="exercises.html">Open lesson</a></p></article>
@@ -65,6 +69,7 @@
 </div>
 </section>
 <section aria-labelledby="g-16"><h2 id="g-16">Watch, test, and ask</h2>
+<p class="group-desc">Watch an expert, check what you know, and get help whenever you are stuck.</p>
 <div class="grid">
 <article class="card" data-lesson="videos.html"><h3>Video Center</h3><p>Watch embedded lessons from experienced teachers, with a What I Learned summary for each.</p><p><a href="videos.html">Open lesson</a></p></article>
 <article class="card" data-lesson="quiz.html"><h3>Knowledge Quiz</h3><p>Answer 15 multiple-choice questions and get instant feedback and explanations.</p><p><a href="quiz.html">Open lesson</a></p></article>
@@ -72,7 +77,17 @@
 </div>
 </section>
 </main>
-<footer><p>Learn Web Dev &middot; An interactive course in HTML, CSS, and JavaScript.</p></footer>
+<footer class="site-footer">
+<div class="foot-in">
+<div class="foot-brand"><a class="brand" href="index.html"><span>&lt;/&gt;</span>Learn Web Dev</a><p>An interactive course in HTML, CSS, and JavaScript. Learn, experiment, practice, and test yourself.</p></div>
+<nav class="foot-cols" aria-label="Footer">
+<div><p class="foot-h">Learn</p><ul><li><a href="introduction.html">Introduction</a></li><li><a href="ipo.html">Input, Process, Output</a></li><li><a href="html-fundamentals.html">HTML</a></li><li><a href="css-fundamentals.html">CSS</a></li><li><a href="js-fundamentals.html">JavaScript</a></li></ul></div>
+<div><p class="foot-h">Practice</p><ul><li><a href="editor.html">Code Editor</a></li><li><a href="exercises.html">Exercises</a></li><li><a href="flowcharts.html">Flowcharts</a></li></ul></div>
+<div><p class="foot-h">Watch, test, ask</p><ul><li><a href="videos.html">Videos</a></li><li><a href="quiz.html">Quiz</a></li><li><a href="chatbot.html">AI Chatbot</a></li></ul></div>
+</nav>
+</div>
+<p class="foot-credit">Built with HTML for structure, CSS for appearance, and JavaScript for interactivity. Videos belong to their creators and are streamed from YouTube.</p>
+</footer>
 <script src="site.js"></script>
 </body>
 </html>
